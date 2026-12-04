@@ -1,0 +1,125 @@
+name: ▶ Run Automated Tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Which tests to run?'
+        type: choice
+        default: smoke
+        options:
+          - smoke
+          - regression
+          - all
+      browser:
+        description: 'Which browser?'
+        type: choice
+        default: chromium
+        options:
+          - chromium
+          - firefox
+          - webkit
+          - all browsers
+      base_url:
+        description: 'Website address to test (leave empty for default)'
+        type: string
+        required: false
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 1 * * 1-5'   # every weekday 01:00 UTC (smoke)
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Run tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CI: true
+      BASE_URL: ${{ inputs.base_url || vars.BASE_URL || 'https://www.saucedemo.com' }}
+      APP_USERNAME: ${{ secrets.APP_USERNAME }}
+      APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+      SUITE: ${{ inputs.suite || 'smoke' }}
+      BROWSER: ${{ inputs.browser || 'chromium' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install browsers
+        run: |
+          if [ "$BROWSER" = "all browsers" ]; then npx playwright install --with-deps
+          else npx playwright install --with-deps "$BROWSER"; fi
+
+      - name: Run tests
+        run: |
+          ARGS=""
+          [ "$SUITE" != "all" ] && ARGS="--grep @$SUITE"
+          [ "$BROWSER" != "all browsers" ] && ARGS="$ARGS --project=$BROWSER"
+          echo "Running: npx playwright test $ARGS"
+          npx playwright test $ARGS
+
+      - name: Write summary
+        if: always()
+        run: |
+          node -e '
+          const fs=require("fs");
+          let s={expected:0,unexpected:0,flaky:0,skipped:0};
+          try{s=JSON.parse(fs.readFileSync("test-results/results.json")).stats}catch(e){}
+          const ok=s.unexpected===0;
+          const pages=process.env.PAGES_URL;
+          const out=[
+            `# ${ok?"✅ All tests passed":"❌ Some tests failed"}`,
+            "",
+            `| Passed | Failed | Flaky | Skipped |`,
+            `|---|---|---|---|`,
+            `| ${s.expected} | ${s.unexpected} | ${s.flaky} | ${s.skipped} |`,
+            "",
+            `**Suite:** ${process.env.SUITE} · **Browser:** ${process.env.BROWSER} · **Site:** ${process.env.BASE_URL}`,
+            "",
+            "📊 Full report: scroll down to **Artifacts** and download **test-report**, or open the report link in the *Publish report* job (when enabled).",
+          ];
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,out.join("\n")+"\n");'
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: playwright-report/
+          retention-days: 30
+
+      - name: Prepare report for website
+        if: always() && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: playwright-report/
+
+  publish:
+    name: Publish report (click link below)
+    needs: test
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    continue-on-error: true   # never fail the run just because Pages is off
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
