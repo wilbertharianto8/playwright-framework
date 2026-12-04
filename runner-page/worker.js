@@ -109,37 +109,22 @@ ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-betw
   <button id="run">▶ Run tests</button><div class="msg" id="msg"></div>
 </div>
 <div class="card"><a class="report" href="${env.REPORT_URL}" target="_blank" rel="noopener">📊 Open latest test report</a></div>
-<div class="card"><strong>Recent runs</strong><ul id="runs"><li class="muted">Loading…</li></ul></div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
 let pass='';try{pass=localStorage.getItem('pc')||''}catch(e){}
 const api=(p,o={})=>fetch(p,{...o,headers:{'x-passcode':pass,'content-type':'application/json'}});
 function show(ok){$('login').hidden=ok;$('app').hidden=!ok}
-function label(r){
-  if(r.status!=='completed')return['<span class="warn">⏳ Running…</span>',true];
-  if(r.conclusion==='success')return['<span class="ok">✅ All passed</span>',false];
-  if(r.conclusion==='failure')return['<span class="bad">❌ Some failed</span>',false];
-  return['<span class="muted">'+(r.conclusion||'stopped')+'</span>',false];
-}
-let timer;
 async function load(){
   const r=await api('/api/status');
-  if(r.status===401){show(false);return}
-  const d=await r.json();
-  if(d.error){$('runs').innerHTML='<li class="bad">'+d.error+'</li>';return}
-  show(true);let busy=false;
-  $('runs').innerHTML=d.runs.length?d.runs.map(x=>{const[l,b]=label(x);busy=busy||b;
-    const who=x.event==='workflow_dispatch'?'Started from button':x.event==='schedule'?'Daily automatic run':'Code change';
-    return '<li><span>'+l+'<br><span class="muted">'+who+'</span></span><span class="muted">'+new Date(x.started).toLocaleString()+'</span></li>'}).join(''):'<li class="muted">No runs yet.</li>';
-  clearTimeout(timer);timer=setTimeout(load,busy?15000:60000);
+  show(r.status!==401);
 }
 $('save').onclick=async()=>{pass=$('pc').value;try{localStorage.setItem('pc',pass)}catch(e){}
   const r=await api('/api/status');if(r.status===401){$('loginMsg').textContent='Wrong passcode.';return}load()};
 $('run').onclick=async()=>{const b=$('run');b.disabled=true;$('msg').textContent='Starting…';$('msg').className='msg';
   const r=await api('/api/run',{method:'POST',body:JSON.stringify({suite:$('suite').value,browser:$('browser').value})});
   const d=await r.json().catch(()=>({}));
-  if(r.ok){$('msg').textContent='✅ Started! Results appear below in a few minutes.';$('msg').className='msg ok';setTimeout(load,5000)}
+  if(r.ok){$('msg').textContent='✅ Started! Open the test report in a few minutes to see the results.';$('msg').className='msg ok'}
   else{$('msg').textContent=d.error||'Could not start.';$('msg').className='msg bad'}
   b.disabled=false};
 pass?load():show(false);
