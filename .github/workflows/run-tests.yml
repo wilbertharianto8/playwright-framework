@@ -32,8 +32,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: tests-${{ github.ref }}
@@ -51,6 +49,7 @@ jobs:
       APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
       SUITE: ${{ inputs.suite || 'smoke' }}
       BROWSER: ${{ inputs.browser || 'chromium' }}
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -93,7 +92,7 @@ jobs:
             "",
             `**Suite:** ${process.env.SUITE} · **Browser:** ${process.env.BROWSER} · **Site:** ${process.env.BASE_URL}`,
             "",
-            "📊 Full report: scroll down to **Artifacts** and download **test-report**, or open the report link in the *Publish report* job (when enabled).",
+            "📊 Full report: scroll down to **Artifacts** and download **test-report**, or use the **Open latest test report** button on the test runner page.",
           ];
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,out.join("\n")+"\n");'
 
@@ -105,21 +104,9 @@ jobs:
           path: playwright-report/
           retention-days: 30
 
-      - name: Prepare report for website
-        if: always() && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: playwright-report/
-
-  publish:
-    name: Publish report (click link below)
-    needs: test
-    if: always() && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    continue-on-error: true   # never fail the run just because Pages is off
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v4
+      - name: Publish report to Cloudflare Pages (latest report link)
+        if: always() && env.HAS_CF == 'true' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 pages deploy playwright-report --project-name="${{ vars.CF_PAGES_PROJECT || 'pw-test-report' }}" --branch=main --commit-dirty=true

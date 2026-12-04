@@ -4,24 +4,14 @@ Automated browser tests that **anyone can run from the GitHub website**. No inst
 
 ---
 
-## ▶ How to run the tests (for non-technical users)
+## ▶ How to run the tests (no GitHub account needed)
 
-1. Open this repository on GitHub.
-2. Click the **Actions** tab at the top.
-3. On the left, click **▶ Run Automated Tests**.
-4. On the right, click the grey **Run workflow** button.
-5. Pick your options (or leave the defaults):
-   - **Which tests to run?** `smoke` = quick check (~1 min), `regression` = full check, `all` = everything
-   - **Which browser?** `chromium` (Chrome) is fine for most cases
-   - **Website address**: leave empty
-6. Click the green **Run workflow** button.
-7. Wait until the run shows a ✅ (passed) or ❌ (failed). Refresh the page if needed.
-
-### Seeing the results
-- Click the run. The **summary** at the top shows how many tests passed and failed.
-- **Report website**: click the link under **Publish report** (shown when running on `main`).
-- **Or download it**: scroll to **Artifacts**, download **test-report**, unzip, open `index.html`.
-  Failed tests include a screenshot, video and step-by-step trace.
+1. Open the **test runner page** link the QA team gave you (bookmark it, it works on a phone too).
+2. The first time, type the **passcode** and press **Continue**. It is remembered on that device.
+3. Pick **Which tests?** (`smoke` = quick check, `regression` = full check) and **Which browser?** (`chromium` is fine).
+4. Press **▶ Run tests**.
+5. Wait a few minutes. Under **Recent runs** you'll see ✅ All passed or ❌ Some failed (the page refreshes itself).
+6. Press **📊 Open latest test report** to see every test. Failed tests include a screenshot, video and step-by-step replay.
 
 > Tests also run automatically every weekday morning and whenever code is changed.
 
@@ -29,12 +19,26 @@ Automated browser tests that **anyone can run from the GitHub website**. No inst
 
 ## For engineers
 
-### One-time repo setup
-1. **Settings → Pages → Source:** choose **GitHub Actions** (gives the report a clickable link).
-2. *(Optional)* **Settings → Secrets and variables → Actions**
-   - Secrets: `APP_USERNAME`, `APP_PASSWORD`
-   - Variables: `BASE_URL` (default site under test)
-3. *(Optional)* Add your boss as a collaborator with **Write** role (needed to click *Run workflow*).
+### One-time setup (about 15 minutes, free Cloudflare account)
+
+How it fits together: the boss opens the **runner page** (a Cloudflare Worker), which starts the GitHub Actions workflow using a token only the Worker knows. The workflow publishes the HTML report to **Cloudflare Pages**, which is where the "latest report" link points.
+
+1. **Cloudflare report site.** In Cloudflare, create an API token with **Account → Cloudflare Pages → Edit**. Add these as GitHub repo secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The first run creates the `pw-test-report` Pages project (override it with the repo variable `CF_PAGES_PROJECT`). The report URL is `https://pw-test-report.pages.dev`.
+2. **GitHub token for the runner page.** GitHub → Settings → Developer settings → *Fine-grained tokens*. Limit it to **this repo only**, with permission **Actions: Read and write**.
+3. **Deploy the runner page:**
+   ```bash
+   cd runner-page
+   # edit wrangler.toml: GH_OWNER, REPORT_URL
+   npx wrangler login
+   npx wrangler secret put GH_TOKEN       # paste the token from step 2
+   npx wrangler secret put RUN_PASSCODE   # choose a passcode for your boss
+   npx wrangler deploy                    # prints https://test-runner.<you>.workers.dev
+   ```
+4. Send your boss the workers.dev link and the passcode.
+5. *(Optional)* Repo secrets `APP_USERNAME` / `APP_PASSWORD` and repo variable `BASE_URL` for the app under test.
+6. *(Recommended)* Anyone with the report URL can open it. To lock it down, put both URLs behind **Cloudflare Zero Trust → Access** with an email one-time-PIN rule (free for up to 50 users). Your boss then signs in with their email, and still needs no GitHub account.
+
+Local preview of the runner page: put `GH_TOKEN=...` and `RUN_PASSCODE=...` in `runner-page/.dev.vars` (git-ignored), then run `npx wrangler dev`.
 
 ### Local run
 ```bash
@@ -51,6 +55,7 @@ playwright.config.ts              # browsers, reporters, base URL
 tests/pages/                      # Page Objects
 tests/fixtures.ts                 # shared fixtures, creds, SDET test-data prefix
 tests/specs/                      # test files (tag with @smoke / @regression)
+runner-page/                      # no-login "Run tests" page (Cloudflare Worker)
 ```
 
 ### Adding a test
