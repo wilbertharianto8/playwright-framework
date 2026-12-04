@@ -1,0 +1,90 @@
+import { expect, type Locator } from '@playwright/test';
+import { click, fill, verify } from '../support/highlight';
+import { RegistrationPage } from './RegistrationPage';
+import type { Step, Trigger } from '../spec/fpe.fields';
+
+/**
+ * Health Screening & Assessment (FPE): patient search + 6-step FPE form.
+ * Control names repeat across steps (bpSystolic is in Medical History, Family History and Vital Signs),
+ * so every lookup targets the visible control of the current step.
+ */
+export class HealthScreeningPage extends RegistrationPage {
+  readonly searchBox = this.page.locator('input[formcontrolname=philHealthId]');
+
+  async gotoSearch() {
+    await this.page.goto('health-screening-assessment');
+    await verify(this.searchBox, 'Health Screening search shown', (l) => expect(l).toBeVisible({ timeout: 30_000 }));
+  }
+
+  /** Searches the PIN and opens its FPE form from the Case No. link. */
+  async gotoForm(pin: string) {
+    await this.gotoSearch();
+    await fill(this.searchBox, pin);
+    await click(this.page.getByRole('button', { name: 'Search', exact: true }));
+    const row = this.page.locator('tbody tr', { hasText: pin }).first();
+    await expect(row, `patient ${pin} is in the Health Screening list`).toBeVisible({ timeout: 30_000 });
+    await click(row.locator('td').nth(1).locator('*').first());
+    await this.page.waitForURL(/add-health-screening-record|health-screening/, { timeout: 45_000 });
+    await verify(this.control('fpeClassification'), 'FPE form shown', (l) => expect(l).toBeVisible({ timeout: 45_000 }));
+  }
+
+  async step(name: Step) {
+    await click(this.page.getByRole('button', { name, exact: true }));
+    await this.page.waitForTimeout(800);
+  }
+
+  override control(name: string): Locator {
+    return this.page.locator(`[formcontrolname="${name}"]:visible`).first();
+  }
+
+  async isVisible(name: string) {
+    return (await this.page.locator(`[formcontrolname="${name}"]:visible`).count()) > 0;
+  }
+
+  /** Visible and editable (a locked field counts as not available). */
+  async isAvailable(name: string) {
+    return (await this.isVisible(name)) && (await this.isEditable(name));
+  }
+
+  async isMultiSelect(name: string) {
+    return this.control(name).evaluate((e) => e.getAttribute('aria-multiselectable') === 'true' || e.classList.contains('mat-mdc-select-multiple'));
+  }
+
+  /** Text of each mat-radio-button in a radio group. */
+  async radioOptions(name: string) {
+    return (await this.control(name).locator('mat-radio-button').allInnerTexts()).map((s) => s.trim().split('\n')[0].trim());
+  }
+
+  async trigger(t: Trigger | Trigger[]) {
+    if (Array.isArray(t)) { for (const x of t) await this.trigger(x); return; }
+    if (t.kind === 'select') return this.choose(t.ui, t.option);
+    if (t.kind === 'checkbox') {
+      const labels = await this.checkboxLabels();
+      const i = labels.findIndex((l) => (typeof t.option === 'string' ? l === t.option : t.option.test(l)));
+      await this.page.locator('mat-checkbox:visible').nth(i).locator('input').check({ force: true });
+      await this.page.waitForTimeout(500);
+      return;
+    }
+    if (t.kind === 'radio') {
+      await this.control(t.ui).locator('mat-radio-button').filter({ hasText: t.option }).first().locator('input').check({ force: true });
+    } else {
+      await this.page.locator(`input[formcontrolname="${t.ui}"][value="${t.option}"]`).check({ force: true });
+    }
+    await this.page.waitForTimeout(500);
+  }
+
+  /** Labels of the disease checkboxes on the current step (the "None" box included). */
+  async checkboxLabels() {
+    return this.page.locator('mat-checkbox:visible').evaluateAll((els) =>
+      els.map((e) => {
+        // The disease name is next to the checkbox, not inside it: take the nearest ancestor that has text.
+        let n: Element | null = e;
+        for (let k = 0; k < 4 && n && !(n as HTMLElement).innerText?.trim(); k++) n = n.parentElement;
+        return ((n as HTMLElement)?.innerText ?? '').replace(/\s+/g, ' ').trim();
+      }));
+  }
+
+  async checkbox(label: string | RegExp) {
+    return this.page.locator('mat-checkbox:visible').filter({ hasText: label }).first();
+  }
+}

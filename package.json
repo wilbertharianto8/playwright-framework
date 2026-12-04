@@ -8,7 +8,10 @@
     "test:smoke": "playwright test --grep @smoke",
     "test:regression": "playwright test --grep @regression",
     "test:headed": "playwright test --headed",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "test:yakap2": "playwright test tests/specs/yakap2 --project=chromium",
+    "test:yakap2:api": "playwright test --project=api",
+    "yakap2:dd": "python3 -I scripts/yakap2-dd-to-json.py"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

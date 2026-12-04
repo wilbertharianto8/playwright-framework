@@ -6,3 +6,4 @@ blob-report/
 .DS_Store
 .dev.vars
 .wrangler/
+runner-page/.playwright-cli/

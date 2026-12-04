@@ -1,0 +1,115 @@
+{
+  "consent": true,
+  "enlistment": {
+    "case_no": "TH930058362026110300001",
+    "enlist_transaction_no": "EH930058362026110400001",
+    "accre_no": "H93005836",
+    "assignment_status": "1",
+    "patient_type": "MM",
+    "patient_pin": "040252653734",
+    "patient_fname": "Paul Louis",
+    "patient_mname": "Garcia",
+    "patient_lname": "Cardano",
+    "patient_extname": "",
+    "patient_sex": "M",
+    "patient_dob": "08/19/1991",
+    "patient_mobile_no": "09171234567",
+    "patient_alt_mobile_no": "",
+    "patient_landline_no": "",
+    "assignment_date": "11/03/2026",
+    "created_by": "emr.user01",
+    "gender": "M",
+    "permanent_address_province_code": "0402100000",
+    "permanent_address_municipality_code": "0402103000",
+    "permanent_address_barangay_code": "0402103012",
+    "permanent_address_other_details": "Blk 5 Lot 12, Mabini St.",
+    "religion": "1",
+    "civil_status": "S",
+    "current_address_province_code": "0402100000",
+    "current_address_municipality_code": "0402103000",
+    "current_address_barangay_code": "0402103012",
+    "current_address_other_details": "Blk 5 Lot 12, Mabini St.",
+    "occupation": "Teacher",
+    "email_address": "test.patient@example.com",
+    "pwd_id_no": ""
+  },
+  "profile": {
+    "method_of_service_delivery": "F",
+    "patient_verification_mode": "PCU",
+    "pcu_transaction_code": "H012610010000007",
+    "one_time_pin": "",
+    "valid_id_type": "",
+    "valid_id_image": "",
+    "mca_flag": "Y",
+    "co_payment_flag": "N",
+    "co_payment_date_payment": "",
+    "fpe_classification_type": "1",
+    "profile_transaction_no": "PH930058362026110400001",
+    "fpe_date": "11/04/2026",
+    "fpe_time": "09:30",
+    "patient_age": "35 YR(S), 2 MO(S), 16 DAY(S)"
+  },
+  "medhist": [
+    {
+      "mdisease_code": "001"
+    }
+  ],
+  "allergy": {
+    "food_allergy": "N",
+    "medication_allergy": "N",
+    "allergy_others": ""
+  },
+  "currentmed": {
+    "current_medications": "N",
+    "current_medication_pndf": "",
+    "current_medication_non_pndf": ""
+  },
+  "immunizationhist": [
+    {
+      "immunization_code": "02"
+    }
+  ],
+  "famhist": [
+    {
+      "mdisease_code": "001"
+    }
+  ],
+  "sochist": {
+    "is_smoker": "N",
+    "is_adrinker": "N",
+    "ill_drug_user": "N",
+    "secondhand_smoke_exposure": "P",
+    "vape_current_user": "N",
+    "vape_former_user": "N",
+    "alcohol_drinker_subtype": "O",
+    "alcohol_types": "",
+    "substance_abuse_family_member": "",
+    "dietary_intake_type": "W",
+    "breastfeeding_status": "N",
+    "physical_activity_status": "Y",
+    "fluoride_toothpaste_use": "Y",
+    "dental_checkup_status": "U",
+    "dental_checkup_year": "",
+    "neighborhood_communicable_disease": "",
+    "mental_health_event_code": "02",
+    "other_mental_health_event": ""
+  },
+  "pegensurvey": {
+    "gen_survey_id": "1",
+    "gen_survey_rem": ""
+  },
+  "pepert": {
+    "systolic": 120,
+    "diastolic": 80,
+    "heart_rate": 78,
+    "respiratory_rate": 18,
+    "temperature": 36.6,
+    "height": 160,
+    "weight": 60.5,
+    "bmi": 23.63
+  },
+  "facilitator": {
+    "facilitator_type": "P",
+    "facilitator_name": "JUAN P. REYES, RN"
+  }
+}

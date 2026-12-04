@@ -1,0 +1,4928 @@
+{
+ "Sex": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "M",
+    "desc": "Male",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "F",
+    "desc": "Female",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Gender": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "W",
+    "desc": "Woman",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "M",
+    "desc": "Man",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "X",
+    "desc": "Prefer not to answer",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Patient Type": {
+  "selection": "Single",
+  "codeFormat": "2 letters",
+  "codes": [
+   {
+    "code": "MM",
+    "desc": "Member",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "DD",
+    "desc": "Dependent",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Civil Status": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "S",
+    "desc": "Single",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "M",
+    "desc": "Married",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "W",
+    "desc": "Widowed",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "P",
+    "desc": "Separated",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "A",
+    "desc": "Annulled",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Enlistment Status": {
+  "selection": "Single",
+  "codeFormat": "1 digit",
+  "codes": [
+   {
+    "code": "1",
+    "desc": "Active",
+    "active": true,
+    "remarks": "Validator value ASSIGNED: the patient is currently assigned to a YAKAP Clinic. YAKAP Selection (Service 04) returns ASSIGNED on every successful selection or reselection."
+   },
+   {
+    "code": "2",
+    "desc": "Cancelled",
+    "active": true,
+    "remarks": "Validator value CANCELLED: the patient's selection or assignment has been cancelled."
+   },
+   {
+    "code": "3",
+    "desc": "Transferred",
+    "active": true,
+    "remarks": "Used to flag transfer from the previous Primary Care Provider. Validator value TRANSFERRED: the patient has a recorded transfer of YAKAP Clinic assignment."
+   }
+  ]
+ },
+ "Service Delivery Method": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "F",
+    "desc": "Facility-Based (face-to-face consultation)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "O",
+    "desc": "Out-of-facility (Mobile Health Units, etc.)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "S",
+    "desc": "Settings-Based (workplace, learning institution, etc.)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Patient Verification Mode": {
+  "selection": "Single",
+  "codeFormat": "Up to 10 characters",
+  "codes": [
+   {
+    "code": "PCU",
+    "desc": "PhilHealth Check Utility Transaction Code",
+    "active": true,
+    "remarks": "Requires pcu_transaction_code (PCU trans_no, at most 20 characters)."
+   },
+   {
+    "code": "OTP",
+    "desc": "YAKAP Patient Verification Code (One-Time PIN)",
+    "active": true,
+    "remarks": "Requires one_time_pin (validated through Service 07)."
+   },
+   {
+    "code": "VALID_ID",
+    "desc": "Valid government-issued ID presented (see Library Reference: Valid ID Type)",
+    "active": true,
+    "remarks": "Approved for YAKAP 2.0. Requires valid_id_type and valid_id_image."
+   }
+  ]
+ },
+ "FPE Classification": {
+  "selection": "Single",
+  "codeFormat": "1 digit",
+  "codes": [
+   {
+    "code": "1",
+    "desc": "New FPE (First Primary Care Provider Registration)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "2",
+    "desc": "Repeat FPE",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Facilitator Type": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "P",
+    "desc": "Physician",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "H",
+    "desc": "Healthcare Professional (Nurse, Midwife, BHW, etc.)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Medical Disease": {
+  "selection": "Single",
+  "codeFormat": "3-digit numeric text (e.g., 001); 998 = Others; 999 = None",
+  "codes": [
+   {
+    "code": "001",
+    "desc": "Allergies",
+    "active": true,
+    "remarks": "Legacy label: Allergy"
+   },
+   {
+    "code": "002",
+    "desc": "Bronchial asthma",
+    "active": true,
+    "remarks": "Legacy label: Asthma"
+   },
+   {
+    "code": "003",
+    "desc": "Cancer",
+    "active": true,
+    "remarks": "Form label: Cancer. Cancer type is sent as free text in specific_desc."
+   },
+   {
+    "code": "004",
+    "desc": "Stroke",
+    "active": true,
+    "remarks": "Legacy label: Cerebrovascular Disease"
+   },
+   {
+    "code": "005",
+    "desc": "Coronary Artery Disease",
+    "active": false,
+    "remarks": null
+   },
+   {
+    "code": "006",
+    "desc": "Diabetes Mellitus",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "007",
+    "desc": "Emphysema",
+    "active": false,
+    "remarks": null
+   },
+   {
+    "code": "008",
+    "desc": "Epilepsy/Seizure Disorder",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "009",
+    "desc": "Hepatitis",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "010",
+    "desc": "Hyperlipidemia",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "011",
+    "desc": "Hypertension",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "012",
+    "desc": "Peptic Ulcer",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "013",
+    "desc": "Pneumonia",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "014",
+    "desc": "Thyroid Disease",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "015",
+    "desc": "Tuberculosis (pulmonary)",
+    "active": true,
+    "remarks": "Legacy label: Pulmonary Tuberculosis"
+   },
+   {
+    "code": "016",
+    "desc": "Extrapulmonary Tuberculosis",
+    "active": false,
+    "remarks": null
+   },
+   {
+    "code": "017",
+    "desc": "Urinary Tract Infection",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "018",
+    "desc": "Mental, Neurological, and Substance abuse condition",
+    "active": true,
+    "remarks": "Legacy label: Mental Illness"
+   },
+   {
+    "code": "019",
+    "desc": "Vision Problems",
+    "active": true,
+    "remarks": "Form label: Vision Problems."
+   },
+   {
+    "code": "020",
+    "desc": "Hearing Problems",
+    "active": true,
+    "remarks": "Form label: Hearing Problems."
+   },
+   {
+    "code": "021",
+    "desc": "Skin Diseases",
+    "active": true,
+    "remarks": "Form label: Skin Diseases."
+   },
+   {
+    "code": "022",
+    "desc": "Bleeding Disorders",
+    "active": true,
+    "remarks": "Form label: Bleeding Disorders."
+   },
+   {
+    "code": "023",
+    "desc": "Autoimmune Disorders",
+    "active": true,
+    "remarks": "Form label: Autoimmune Disorders."
+   },
+   {
+    "code": "024",
+    "desc": "Liver Diseases",
+    "active": true,
+    "remarks": "Form label: Liver Diseases."
+   },
+   {
+    "code": "025",
+    "desc": "Kidney Disorders",
+    "active": true,
+    "remarks": "Form label: Kidney disorders."
+   },
+   {
+    "code": "026",
+    "desc": "Congenital Disorders",
+    "active": true,
+    "remarks": "Form label: Congenital Disorders."
+   },
+   {
+    "code": "027",
+    "desc": "Sexually Transmitted Infections",
+    "active": true,
+    "remarks": "Form label: Sexually Transmitted Infections."
+   },
+   {
+    "code": "028",
+    "desc": "Substance Abuse Disorder",
+    "active": true,
+    "remarks": "Form label: Mental, Neurological, and Substance abuse condition (substance abuse)."
+   },
+   {
+    "code": "029",
+    "desc": "Heart disease",
+    "active": true,
+    "remarks": "Form label: Heart disease. No exact match; the closest code is 005 Coronary Artery Disease."
+   },
+   {
+    "code": "030",
+    "desc": "COPD/emphysema/bronchitis",
+    "active": true,
+    "remarks": "Form label: COPD/emphysema/bronchitis. No exact match; the closest code is 007 Emphysema."
+   },
+   {
+    "code": "998",
+    "desc": "Others",
+    "active": true,
+    "remarks": "Form label: Others. Specify in specific_desc."
+   },
+   {
+    "code": "999",
+    "desc": "None",
+    "active": true,
+    "remarks": "Form label: None."
+   }
+  ]
+ },
+ "Immunization History": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "None",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Unrecalled Immunization history",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Complete Immunization with Booster (based on DOH-EPI recommendation)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "Incomplete Immunization History and/or Booster during childhood",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Smoking Status": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "Y",
+    "desc": "Yes - current tobacco user",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "N",
+    "desc": "No - never used tobacco or vape",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "X",
+    "desc": "Quit - former tobacco user (stopped more than 1 year)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Secondhand Smoke Exposure": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "P",
+    "desc": "Personal exposure (home)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "W",
+    "desc": "Work-related smoke exposure",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Alcohol Use Status": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "Y",
+    "desc": "Yes - current alcohol beverage drinker",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "N",
+    "desc": "No - never consumed",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "X",
+    "desc": "Quit - former drinker (no consumption for more than 1 year)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Alcohol Drinker Type": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "O",
+    "desc": "Occasional or light drinker (12 drinks or fewer per year)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "B",
+    "desc": "Binge drinker (male more than 5, female more than 4 standard drinks per occasion in the past 30 days)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "F",
+    "desc": "Former drinker",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Alcohol Type": {
+  "selection": "Multiple",
+  "codeFormat": "Numeric text",
+  "codes": [
+   {
+    "code": "1",
+    "desc": "Whiskey/Whisky",
+    "active": true,
+    "remarks": "Form group: Spirits."
+   },
+   {
+    "code": "2",
+    "desc": "Vodka",
+    "active": true,
+    "remarks": "Form group: Spirits."
+   },
+   {
+    "code": "3",
+    "desc": "Gin",
+    "active": true,
+    "remarks": "Form group: Spirits."
+   },
+   {
+    "code": "4",
+    "desc": "Rum",
+    "active": true,
+    "remarks": "Form group: Spirits."
+   },
+   {
+    "code": "5",
+    "desc": "Tequila/Mezcal",
+    "active": true,
+    "remarks": "Form group: Spirits."
+   },
+   {
+    "code": "6",
+    "desc": "Brandy",
+    "active": true,
+    "remarks": "Form group: Spirits."
+   },
+   {
+    "code": "7",
+    "desc": "Table Wine",
+    "active": true,
+    "remarks": "Form group: Wines."
+   },
+   {
+    "code": "8",
+    "desc": "Sparkling Wine (e.g. Champagne)",
+    "active": true,
+    "remarks": "Form group: Wines."
+   },
+   {
+    "code": "9",
+    "desc": "Fortified Wine (e.g. Port, Sherry)",
+    "active": true,
+    "remarks": "Form group: Wines."
+   },
+   {
+    "code": "10",
+    "desc": "Beer",
+    "active": true,
+    "remarks": "Form group: Beers."
+   },
+   {
+    "code": "99",
+    "desc": "Others",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Dietary Intake": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "W",
+    "desc": "Well-balanced diet (pinggang pinoy)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "S",
+    "desc": "High sugar intake",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "F",
+    "desc": "High fat or high salt intake",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "L",
+    "desc": "Low fiber diet",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Breastfeeding Status": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "N",
+    "desc": "No, on milk formula feeding",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "E",
+    "desc": "Yes, exclusive breastfeeding",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "M",
+    "desc": "Yes, mixed feeding",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Dental Check-up Status": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "N",
+    "desc": "None",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "U",
+    "desc": "Unrecalled",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "Y",
+    "desc": "Yes (send the year in dental_checkup_year)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Mental Health Event": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text; 99 = Others",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "None",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Intimate partner or gender-based violence",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Maltreatment or Neglect",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "Bullying",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "05",
+    "desc": "Depression",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "06",
+    "desc": "Anxiety",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "07",
+    "desc": "History of Suicide Attempt or Self-Harm",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "99",
+    "desc": "Others (specify in other_mental_health_event)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Sexual History Consent": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Applicable, with consent",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Applicable, did not consent",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Not applicable",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Sexual Risk Behavior": {
+  "selection": "Multiple",
+  "codeFormat": "2-digit numeric text; 99 = Others",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Has multiple sexual partners",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Has used injected drugs using shared needles",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Has had sex under the influence of drugs",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "Has received a blood transfusion",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "05",
+    "desc": "Has a potential exposure due to sexual assault",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "06",
+    "desc": "Has a potential exposure due to occupation",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "99",
+    "desc": "Other concerns (specify in sexual_risk_other_concerns_spec)",
+    "active": true,
+    "remarks": "Added because the Dictionary has sexual_risk_other_concerns_spec; confirm the form option."
+   }
+  ]
+ },
+ "Contraceptive Use Status": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Not applicable",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Without contraceptive use",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Without contraceptive use and wants to start",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "With contraceptive use",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Contraceptive Method": {
+  "selection": "Multiple",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Condoms",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Implants",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Injectables",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "Pills - Combined Oral Contraceptive (COC)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "05",
+    "desc": "Pills - Progestogen-only (POP)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "06",
+    "desc": "Intrauterine Device (IUD) - Interval",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "07",
+    "desc": "Intrauterine Device (IUD) - Post-partum",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "08",
+    "desc": "Sterilization - Male Sterilization (MSTR) or No-Scalpel Vasectomy (NSV)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "09",
+    "desc": "Sterilization - Female Sterilization (FSTR) or Bilateral Tubal Ligation (BTL)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "10",
+    "desc": "Natural Family Planning - Basal Body Temperature (BBT)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "11",
+    "desc": "Natural Family Planning - Cervical Mucus Methods (CMM)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "12",
+    "desc": "Natural Family Planning - Lactational Amenorrhea Method (LAM)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "13",
+    "desc": "Natural Family Planning - Standard Days Method (SDM)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "14",
+    "desc": "Natural Family Planning - Symptothermal Method (STM)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Prenatal Check-up Count": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "A",
+    "desc": "Less than 8 visits",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "B",
+    "desc": "8 or more visits",
+    "active": true,
+    "remarks": "The form shows \"> 8 visits\"; exactly 8 visits is treated as B."
+   }
+  ]
+ },
+ "Signs and Symptoms": {
+  "selection": "Multiple",
+  "codeFormat": "2-digit numeric text; X = Others; 00 = None",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "ALTERED MENTAL SENSORIUM",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "ABDOMINAL CRAMP/PAIN",
+    "active": true,
+    "remarks": "Form label(s): gastrointestinal_ros_id: \"Abdominal pain\"."
+   },
+   {
+    "code": "03",
+    "desc": "ANOREXIA",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "BLEEDING GUMS",
+    "active": true,
+    "remarks": "Form label(s): heent_ros_id: \"Gum bleeding\"."
+   },
+   {
+    "code": "05",
+    "desc": "BODY WEAKNESS",
+    "active": true,
+    "remarks": "Form label(s): general_ros_id: \"Fatigue\" (closest match; confirm)."
+   },
+   {
+    "code": "06",
+    "desc": "BLURRING OF VISION",
+    "active": true,
+    "remarks": "Form label(s): heent_ros_id: \"Blurring of vision\"."
+   },
+   {
+    "code": "07",
+    "desc": "CONSTIPATION",
+    "active": true,
+    "remarks": "Form label(s): gastrointestinal_ros_id: \"Constipation\"."
+   },
+   {
+    "code": "08",
+    "desc": "CHEST PAIN/DISCOMFORT",
+    "active": true,
+    "remarks": "Form label(s): cardiorespiratory_ros_id: \"Chest pain\"."
+   },
+   {
+    "code": "09",
+    "desc": "COUGH",
+    "active": true,
+    "remarks": "Form label(s): cardiorespiratory_ros_id: \"Cough\"."
+   },
+   {
+    "code": "10",
+    "desc": "DIARRHEA",
+    "active": true,
+    "remarks": "Form label(s): gastrointestinal_ros_id: \"Diarrhea\"."
+   },
+   {
+    "code": "11",
+    "desc": "DIZZINESS",
+    "active": true,
+    "remarks": "Form label(s): neuro_ros_id: \"Dizziness\"."
+   },
+   {
+    "code": "12",
+    "desc": "DYSPHAGIA",
+    "active": true,
+    "remarks": "Form label(s): heent_ros_id: \"Difficulty swallowing\"."
+   },
+   {
+    "code": "13",
+    "desc": "DYSPNEA",
+    "active": true,
+    "remarks": "Form label(s): cardiorespiratory_ros_id: \"Dyspnea\"."
+   },
+   {
+    "code": "14",
+    "desc": "DYSURIA",
+    "active": true,
+    "remarks": "Form label(s): genitourinary_ros_id: \"Difficulty urinating\" (closest match; confirm)."
+   },
+   {
+    "code": "15",
+    "desc": "EPISTAXIS",
+    "active": true,
+    "remarks": "Form label(s): heent_ros_id: \"Nose bleed\"."
+   },
+   {
+    "code": "16",
+    "desc": "FLANK OR LOWER BACK (deactivated)",
+    "active": false,
+    "remarks": null
+   },
+   {
+    "code": "17",
+    "desc": "FREQUENCY OF URINATION",
+    "active": true,
+    "remarks": "Form label(s): genitourinary_ros_id: \"Increased urinary frequency\"."
+   },
+   {
+    "code": "18",
+    "desc": "HEADACHE",
+    "active": true,
+    "remarks": "Form label(s): neuro_ros_id: \"Headache (persistent/progressive or nocturnal)\"."
+   },
+   {
+    "code": "19",
+    "desc": "HEMATEMESIS",
+    "active": true,
+    "remarks": "Form label(s): gastrointestinal_ros_id: \"Vomiting blood\"."
+   },
+   {
+    "code": "20",
+    "desc": "HEMATURIA",
+    "active": true,
+    "remarks": "Form label(s): genitourinary_ros_id: \"Bloody urine\"."
+   },
+   {
+    "code": "21",
+    "desc": "HEMOPTYSIS",
+    "active": true,
+    "remarks": "Form label(s): cardiorespiratory_ros_id: \"Cough with blood\"."
+   },
+   {
+    "code": "22",
+    "desc": "IRRITABILITY",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "23",
+    "desc": "JAUNDICE",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "24",
+    "desc": "LEG CRAMPS OR PAIN (deactivated)",
+    "active": false,
+    "remarks": null
+   },
+   {
+    "code": "25",
+    "desc": "LOWER EXTREMITY EDEMA",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "26",
+    "desc": "MYALGIA",
+    "active": true,
+    "remarks": "Form label(s): musculoskeletal_ros_id: \"Myalgia\"."
+   },
+   {
+    "code": "27",
+    "desc": "ORTHOPNEA",
+    "active": true,
+    "remarks": "Form label(s): cardiorespiratory_ros_id: \"Difficulty breathing while lying down\"."
+   },
+   {
+    "code": "28",
+    "desc": "PALPITATIONS",
+    "active": true,
+    "remarks": "Form label(s): cardiorespiratory_ros_id: \"Palpitations\"."
+   },
+   {
+    "code": "29",
+    "desc": "SKIN RASHES",
+    "active": true,
+    "remarks": "Form label(s): skin_ros_id: \"Rash\"."
+   },
+   {
+    "code": "30",
+    "desc": "STOOL, BLOODY/BLACK TARRY/MUCOID",
+    "active": true,
+    "remarks": "Form label(s): gastrointestinal_ros_id: \"Bloody stool\"; gastrointestinal_ros_id: \"Melena\"."
+   },
+   {
+    "code": "31",
+    "desc": "SKIN RASHES (deactivated dup.)",
+    "active": false,
+    "remarks": null
+   },
+   {
+    "code": "32",
+    "desc": "SWEATING",
+    "active": true,
+    "remarks": "Form label(s): general_ros_id: \"Chills or Night sweats\" (closest match; confirm)."
+   },
+   {
+    "code": "33",
+    "desc": "SEIZURES",
+    "active": true,
+    "remarks": "Form label(s): neuro_ros_id: \"Seizures/convulsions\"."
+   },
+   {
+    "code": "34",
+    "desc": "URGENCY",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "35",
+    "desc": "VOMITING/NAUSEA",
+    "active": true,
+    "remarks": "Form label(s): gastrointestinal_ros_id: \"Nausea\"; gastrointestinal_ros_id: \"Vomiting\"."
+   },
+   {
+    "code": "36",
+    "desc": "WEIGHT LOSS",
+    "active": true,
+    "remarks": "Form label(s): general_ros_id: \"Unintentional weight loss\"."
+   },
+   {
+    "code": "37",
+    "desc": "FEVER",
+    "active": true,
+    "remarks": "Form label(s): general_ros_id: \"Unexplained fever >1 wk.\"."
+   },
+   {
+    "code": "38",
+    "desc": "PAIN",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "X",
+    "desc": "OTHERS",
+    "active": true,
+    "remarks": "Form label(s): general_ros_id: \"Others\"; skin_ros_id: \"Others\"; heent_ros_id: \"Others\"; cardiorespiratory_ros_id: \"Others\"; gastrointestinal_ros_id: \"Others\"; genitourinary_ros_id: \"Others\"; musculoskeletal_ros_id: \"Others\"; neuro_ros_id: \"Others\"."
+   },
+   {
+    "code": "39",
+    "desc": "CHILLS",
+    "active": true,
+    "remarks": "Form label(s): general_ros_id: \"Chills or Night sweats\"."
+   },
+   {
+    "code": "40",
+    "desc": "EASY BRUISABILITY/BLEEDING",
+    "active": true,
+    "remarks": "Form label(s): general_ros_id: \"Easy bruisability/bleeding\"."
+   },
+   {
+    "code": "41",
+    "desc": "ENLARGED LYMPH NODES/MASS",
+    "active": true,
+    "remarks": "Form label(s): general_ros_id: \"Enlarged lymph nodes/mass\"."
+   },
+   {
+    "code": "42",
+    "desc": "ITCHING",
+    "active": true,
+    "remarks": "Form label(s): skin_ros_id: \"Itching\"."
+   },
+   {
+    "code": "43",
+    "desc": "CHANGE IN SKIN COLOR",
+    "active": true,
+    "remarks": "Form label(s): skin_ros_id: \"Change in color\"."
+   },
+   {
+    "code": "44",
+    "desc": "CHANGES IN HAIR/NAILS/SKIN",
+    "active": true,
+    "remarks": "Form label(s): skin_ros_id: \"Changes in hair/nails/skin\"."
+   },
+   {
+    "code": "45",
+    "desc": "SKIN DRYNESS",
+    "active": true,
+    "remarks": "Form label(s): skin_ros_id: \"Dryness\"."
+   },
+   {
+    "code": "46",
+    "desc": "EYE ITCHINESS",
+    "active": true,
+    "remarks": "Form label(s): heent_ros_id: \"Eye itchiness\"."
+   },
+   {
+    "code": "47",
+    "desc": "HEARING CHANGES",
+    "active": true,
+    "remarks": "Form label(s): heent_ros_id: \"Hearing changes\"."
+   },
+   {
+    "code": "48",
+    "desc": "TOOTHACHE",
+    "active": true,
+    "remarks": "Form label(s): heent_ros_id: \"Toothache\"."
+   },
+   {
+    "code": "49",
+    "desc": "FLOATERS/GLARE",
+    "active": true,
+    "remarks": "Form label(s): heent_ros_id: \"Floaters/glare\"."
+   },
+   {
+    "code": "50",
+    "desc": "SORE THROAT",
+    "active": true,
+    "remarks": "Form label(s): heent_ros_id: \"Sore throat\"."
+   },
+   {
+    "code": "51",
+    "desc": "TEARING/EYE DISCHARGE",
+    "active": true,
+    "remarks": "Form label(s): heent_ros_id: \"Tearing/eye discharge\"."
+   },
+   {
+    "code": "52",
+    "desc": "NASAL DISCHARGE",
+    "active": true,
+    "remarks": "Form label(s): heent_ros_id: \"Nasal discharge\"."
+   },
+   {
+    "code": "53",
+    "desc": "EYE REDNESS/PAIN",
+    "active": true,
+    "remarks": "Form label(s): heent_ros_id: \"Eye redness/pain\"."
+   },
+   {
+    "code": "54",
+    "desc": "EAR DISCHARGE OR PAIN",
+    "active": true,
+    "remarks": "Form label(s): heent_ros_id: \"Ear discharge or pain\"."
+   },
+   {
+    "code": "55",
+    "desc": "HOARSENESS",
+    "active": true,
+    "remarks": "Form label(s): heent_ros_id: \"Hoarseness\"."
+   },
+   {
+    "code": "56",
+    "desc": "WHEEZING",
+    "active": true,
+    "remarks": "Form label(s): cardiorespiratory_ros_id: \"Wheezing\"."
+   },
+   {
+    "code": "57",
+    "desc": "ABDOMINAL ENLARGEMENT",
+    "active": true,
+    "remarks": "Form label(s): gastrointestinal_ros_id: \"Abdominal enlargement\"."
+   },
+   {
+    "code": "58",
+    "desc": "POLYPHAGIA",
+    "active": true,
+    "remarks": "Form label(s): gastrointestinal_ros_id: \"Polyphagia\"."
+   },
+   {
+    "code": "59",
+    "desc": "POLYDIPSIA",
+    "active": true,
+    "remarks": "Form label(s): gastrointestinal_ros_id: \"Polydipsia\"."
+   },
+   {
+    "code": "60",
+    "desc": "URINARY INCONTINENCE",
+    "active": true,
+    "remarks": "Form label(s): genitourinary_ros_id: \"Urinary Incontinence\"."
+   },
+   {
+    "code": "61",
+    "desc": "DECREASED URINE STREAM",
+    "active": true,
+    "remarks": "Form label(s): genitourinary_ros_id: \"Decreased stream\"."
+   },
+   {
+    "code": "62",
+    "desc": "PASSING OF URINARY STONES",
+    "active": true,
+    "remarks": "Form label(s): genitourinary_ros_id: \"Passing of urinary stones\"."
+   },
+   {
+    "code": "63",
+    "desc": "VAGINAL/PENILE DISCHARGE",
+    "active": true,
+    "remarks": "Form label(s): genitourinary_ros_id: \"Vaginal/penile discharge\"."
+   },
+   {
+    "code": "64",
+    "desc": "VAGINAL/PENILE BLEEDING",
+    "active": true,
+    "remarks": "Form label(s): genitourinary_ros_id: \"Vaginal/penile bleeding\"."
+   },
+   {
+    "code": "65",
+    "desc": "JOINT STIFFNESS",
+    "active": true,
+    "remarks": "Form label(s): musculoskeletal_ros_id: \"Stiffness\"."
+   },
+   {
+    "code": "66",
+    "desc": "JOINT PAIN",
+    "active": true,
+    "remarks": "Form label(s): musculoskeletal_ros_id: \"Joint pain\"."
+   },
+   {
+    "code": "67",
+    "desc": "CHANGES/DIFFICULTY IN MOTION",
+    "active": true,
+    "remarks": "Form label(s): musculoskeletal_ros_id: \"Changes/difficulty in motion\"."
+   },
+   {
+    "code": "68",
+    "desc": "BONE PAIN",
+    "active": true,
+    "remarks": "Form label(s): musculoskeletal_ros_id: \"Bone pain\"."
+   },
+   {
+    "code": "69",
+    "desc": "DIFFICULTY IN COMMUNICATING",
+    "active": true,
+    "remarks": "Form label(s): neuro_ros_id: \"Difficulty in Communicating\"."
+   },
+   {
+    "code": "70",
+    "desc": "NUMBNESS",
+    "active": true,
+    "remarks": "Form label(s): neuro_ros_id: \"Numbness\"."
+   },
+   {
+    "code": "71",
+    "desc": "FAINTING EPISODES",
+    "active": true,
+    "remarks": "Form label(s): neuro_ros_id: \"Fainting episodes\"."
+   },
+   {
+    "code": "72",
+    "desc": "PROBLEMS IN CONCENTRATION",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Problems in concentration\"."
+   },
+   {
+    "code": "73",
+    "desc": "DIFFICULTY KEEPING UP WITH PEERS/DAILY ACTIVITIES",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Difficulty keeping up with peers or carrying out daily activities\"."
+   },
+   {
+    "code": "74",
+    "desc": "EASILY DISTRACTED",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Easily distracted\"."
+   },
+   {
+    "code": "75",
+    "desc": "EXCESSIVE OVERACTIVITY",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Excessive overactivity\"."
+   },
+   {
+    "code": "76",
+    "desc": "EXTREME CHANGES IN EATING HABITS",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Extreme changes in eating habits\"."
+   },
+   {
+    "code": "77",
+    "desc": "EXTREME MOOD CHANGES",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Extreme mood changes\"."
+   },
+   {
+    "code": "78",
+    "desc": "EXCESSIVE FEARS/GUILT/SADNESS/ANGER",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Excessive fears, guilt, sadness, anger\"."
+   },
+   {
+    "code": "79",
+    "desc": "DIFFICULTY IN SOCIAL INTERACTIONS",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Difficulty in social interactions\"."
+   },
+   {
+    "code": "80",
+    "desc": "SLEEP DIFFICULTIES",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Sleep difficulties\"."
+   },
+   {
+    "code": "81",
+    "desc": "HALLUCINATIONS",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Hallucinations\"."
+   },
+   {
+    "code": "82",
+    "desc": "DISRUPTIVE/FREQUENT RULE BREAKING",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Disruptive/frequent rule breaking\"."
+   },
+   {
+    "code": "83",
+    "desc": "IMPULSIVITY",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Impulsivity\"."
+   },
+   {
+    "code": "84",
+    "desc": "FREQUENT OR SEVERE TANTRUMS",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Frequent or severe tantrums\"."
+   },
+   {
+    "code": "85",
+    "desc": "PHYSICAL AGGRESSION",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Physical aggression\"."
+   },
+   {
+    "code": "86",
+    "desc": "SUICIDAL THOUGHTS",
+    "active": true,
+    "remarks": "Form label(s): psych_neurodev_ros_id: \"Suicidal thoughts\"."
+   },
+   {
+    "code": "00",
+    "desc": "NONE",
+    "active": true,
+    "remarks": "Form label: None (each ROS category). Cannot be combined with other codes in the same field."
+   },
+   {
+    "code": "87",
+    "desc": "POLYURIA",
+    "active": true,
+    "remarks": "Form label: Polyuria. No existing code. Form label(s): genitourinary_ros_id: \"Polyuria\"."
+   },
+   {
+    "code": "88",
+    "desc": "NOCTURIA",
+    "active": true,
+    "remarks": "Form label: Nocturia. No existing code. Form label(s): genitourinary_ros_id: \"Nocturia\"."
+   }
+  ]
+ },
+ "General Survey": {
+  "selection": "Single",
+  "codeFormat": "Numeric text",
+  "codes": [
+   {
+    "code": "1",
+    "desc": "Awake and Alert",
+    "active": true,
+    "remarks": "Legacy value (from the legacy location note); not on the July 2026 form."
+   },
+   {
+    "code": "2",
+    "desc": "Altered Sensorium",
+    "active": false,
+    "remarks": "Legacy pGenSurveyId code 2. Inactive (LIBRARY STATUS 0): not accepted in requests."
+   },
+   {
+    "code": "3",
+    "desc": "Conscious",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "4",
+    "desc": "Coherent",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "5",
+    "desc": "Not in cardiorespiratory distress",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "6",
+    "desc": "Oriented to date, place, time",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "7",
+    "desc": "Others (specify in gen_survey_rem)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Consultation Reason": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "General Check-up or Well-consult (health screenings, annual medical exams, family planning counseling, smoking cessation, etc.)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Follow-up Consultation",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Antenatal, Gynecological or Post-Natal Consultation",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "For Consultation (with specific health concern)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Visual Acuity Chart": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Snellen Chart",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Near Vision Chart (Jaeger Chart)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Specific Diagnosis": {
+  "selection": "Multiple",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Hypertension",
+    "active": true,
+    "remarks": "Form note: kindly accomplish the Blood Pressure Monitoring form."
+   },
+   {
+    "code": "02",
+    "desc": "Diabetes Mellitus",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Pulmonary Tuberculosis",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "PE HEENT": {
+  "selection": "Multiple",
+  "codeFormat": "Numeric text; 99 = Others",
+  "codes": [
+   {
+    "code": "11",
+    "desc": "Essentially Normal",
+    "active": true,
+    "remarks": "Form label: Essentially normal."
+   },
+   {
+    "code": "12",
+    "desc": "Abnormal pupillary reaction",
+    "active": true,
+    "remarks": "Form label: Abnormal pupillary reaction."
+   },
+   {
+    "code": "13",
+    "desc": "Cervical lymphadenopathy",
+    "active": true,
+    "remarks": "Form label: Cervical lymphadenopathy."
+   },
+   {
+    "code": "14",
+    "desc": "Dry mucous membrane",
+    "active": true,
+    "remarks": "Form label: Dry mucous membrane."
+   },
+   {
+    "code": "15",
+    "desc": "Icteric sclerae",
+    "active": true,
+    "remarks": "Form label: Icteric sclerae."
+   },
+   {
+    "code": "16",
+    "desc": "Pale conjunctivae",
+    "active": true,
+    "remarks": "Form label: Pale conjunctivae."
+   },
+   {
+    "code": "17",
+    "desc": "Sunken eyeballs",
+    "active": true,
+    "remarks": "Form label: Sunken eyeballs."
+   },
+   {
+    "code": "18",
+    "desc": "Sunken fontanelle",
+    "active": true,
+    "remarks": "Form label: Sunken fontanelle."
+   },
+   {
+    "code": "99",
+    "desc": "Others",
+    "active": true,
+    "remarks": "Form label: Others."
+   }
+  ]
+ },
+ "PE Chest Breast Lungs": {
+  "selection": "Multiple",
+  "codeFormat": "Numeric text; 99 = Others",
+  "codes": [
+   {
+    "code": "1",
+    "desc": "Symmetrical chest expansion",
+    "active": false,
+    "remarks": null
+   },
+   {
+    "code": "2",
+    "desc": "Clear breath sounds",
+    "active": false,
+    "remarks": null
+   },
+   {
+    "code": "3",
+    "desc": "Retractions",
+    "active": true,
+    "remarks": "Form label: Intercostal rib/clavicular retraction."
+   },
+   {
+    "code": "4",
+    "desc": "Crackles/rales",
+    "active": true,
+    "remarks": "Form label: Rales/crackles/rhonchi."
+   },
+   {
+    "code": "5",
+    "desc": "Wheezes",
+    "active": true,
+    "remarks": "Form label: Wheezes."
+   },
+   {
+    "code": "6",
+    "desc": "Essentially normal",
+    "active": true,
+    "remarks": "Form label: Essentially normal (chest_breast_lungs and cbe)."
+   },
+   {
+    "code": "7",
+    "desc": "Asymmetrical chest expansion",
+    "active": true,
+    "remarks": "Form label: Asymmetrical chest expansion."
+   },
+   {
+    "code": "8",
+    "desc": "Decreased breath sounds",
+    "active": true,
+    "remarks": "Form label: Decreased breath sounds."
+   },
+   {
+    "code": "10",
+    "desc": "Lumps over breast(s)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "99",
+    "desc": "Others",
+    "active": true,
+    "remarks": "Form label: Others (chest_breast_lungs and cbe)."
+   },
+   {
+    "code": "11",
+    "desc": "Breast mass",
+    "active": true,
+    "remarks": "Form label: Breast mass (cbe)."
+   },
+   {
+    "code": "12",
+    "desc": "Breast or nipple pain",
+    "active": true,
+    "remarks": "Form label: Breast or nipple pain (cbe)."
+   },
+   {
+    "code": "13",
+    "desc": "Nipple discharge",
+    "active": true,
+    "remarks": "Form label: Nipple discharge (cbe)."
+   },
+   {
+    "code": "14",
+    "desc": "Changes in size, shape, or appearance of breasts",
+    "active": true,
+    "remarks": "Form label: Changes in size/shape/appearance of breasts (cbe)."
+   },
+   {
+    "code": "9",
+    "desc": "Enlarge Axillary Lymph Nodes",
+    "active": false,
+    "remarks": "Legacy code kept inactive (0). The form label \"Lumps or swelling in the armpit/axilla or near collarbone\" (cbe) now uses new code 15."
+   },
+   {
+    "code": "15",
+    "desc": "Lumps or swelling in the armpit/axilla or near collarbone",
+    "active": true,
+    "remarks": "Form label: Lumps or swelling in the armpit/axilla or near collarbone (cbe). Replaces inactive code 9 (Enlarge Axillary Lymph Nodes)."
+   }
+  ]
+ },
+ "PE Heart": {
+  "selection": "Multiple",
+  "codeFormat": "Numeric text; 99 = Others",
+  "codes": [
+   {
+    "code": "3",
+    "desc": "Heaves/thrills",
+    "active": true,
+    "remarks": "Form label: Heaves and/or thrills."
+   },
+   {
+    "code": "4",
+    "desc": "Murmurs",
+    "active": true,
+    "remarks": "Form label: Murmur."
+   },
+   {
+    "code": "5",
+    "desc": "Essentially normal",
+    "active": true,
+    "remarks": "Form label: Essentially normal."
+   },
+   {
+    "code": "6",
+    "desc": "Displaced apex beat",
+    "active": true,
+    "remarks": "Form label: Displaced apex beat."
+   },
+   {
+    "code": "7",
+    "desc": "Irregular rhythm",
+    "active": true,
+    "remarks": "Form label: Irregular rhythm."
+   },
+   {
+    "code": "8",
+    "desc": "Muffled heart sounds",
+    "active": true,
+    "remarks": "Form label: Muffled heart sounds."
+   },
+   {
+    "code": "9",
+    "desc": "Pericardial bulge",
+    "active": true,
+    "remarks": "Form label: Pericardial bulge."
+   },
+   {
+    "code": "99",
+    "desc": "Others",
+    "active": true,
+    "remarks": "Form label: Others."
+   }
+  ]
+ },
+ "PE Abdomen": {
+  "selection": "Multiple",
+  "codeFormat": "Numeric text; 99 = Others",
+  "codes": [
+   {
+    "code": "7",
+    "desc": "Essentially normal",
+    "active": true,
+    "remarks": "Form label: Essentially normal."
+   },
+   {
+    "code": "8",
+    "desc": "Abdominal rigidity",
+    "active": true,
+    "remarks": "Form label: Abdominal rigidity."
+   },
+   {
+    "code": "9",
+    "desc": "Abdominal tenderness",
+    "active": true,
+    "remarks": "Form label: Abdomen tenderness."
+   },
+   {
+    "code": "10",
+    "desc": "Hyperactive bowel sounds",
+    "active": true,
+    "remarks": "Form label: Hyperactive bowel sounds."
+   },
+   {
+    "code": "11",
+    "desc": "Palpable mass(es)",
+    "active": true,
+    "remarks": "Form label: Palpable mass(es)."
+   },
+   {
+    "code": "12",
+    "desc": "Tympanitic/dull abdomen",
+    "active": true,
+    "remarks": "Form label: Tympanitic/dull abdomen."
+   },
+   {
+    "code": "99",
+    "desc": "Others",
+    "active": true,
+    "remarks": "Form label: Others."
+   }
+  ]
+ },
+ "PE Skin Extremities": {
+  "selection": "Multiple",
+  "codeFormat": "Numeric text; 99 = Others",
+  "codes": [
+   {
+    "code": "1",
+    "desc": "Essentially normal",
+    "active": true,
+    "remarks": "Form label: Essentially normal."
+   },
+   {
+    "code": "2",
+    "desc": "Clubbing",
+    "active": true,
+    "remarks": "Form label: Clubbing."
+   },
+   {
+    "code": "3",
+    "desc": "Cold clammy skin",
+    "active": true,
+    "remarks": "Form label: Cold clammy skin."
+   },
+   {
+    "code": "4",
+    "desc": "Cyanosis/mottled skin",
+    "active": true,
+    "remarks": "Form label: Cyanosis/mottled skin."
+   },
+   {
+    "code": "5",
+    "desc": "Edema/swelling",
+    "active": true,
+    "remarks": "Form label: Edema/swelling."
+   },
+   {
+    "code": "6",
+    "desc": "Decreased mobility",
+    "active": true,
+    "remarks": "Form label: Decreased mobility."
+   },
+   {
+    "code": "7",
+    "desc": "Pale nailbeds",
+    "active": true,
+    "remarks": "Form label: Pale nailbeds."
+   },
+   {
+    "code": "8",
+    "desc": "Poor skin turgor",
+    "active": true,
+    "remarks": "Form label: Poor skin turgor."
+   },
+   {
+    "code": "9",
+    "desc": "Rashes/Petechiae",
+    "active": true,
+    "remarks": "Form label: Rashes/petechiae."
+   },
+   {
+    "code": "10",
+    "desc": "Weak pulses",
+    "active": true,
+    "remarks": "Form label: Weak pulses."
+   },
+   {
+    "code": "99",
+    "desc": "Others",
+    "active": true,
+    "remarks": "Form label: Others."
+   }
+  ]
+ },
+ "PE Genitourinary": {
+  "selection": "Multiple",
+  "codeFormat": "Numeric text; 99 = Others",
+  "codes": [
+   {
+    "code": "1",
+    "desc": "Essentially normal",
+    "active": true,
+    "remarks": "Form label: Essentially normal."
+   },
+   {
+    "code": "2",
+    "desc": "Blood stained in exam finger",
+    "active": true,
+    "remarks": "Form label: Blood stained in exam finger."
+   },
+   {
+    "code": "4",
+    "desc": "Presence of abnormal discharge",
+    "active": true,
+    "remarks": "Form label: Presence of abnormal discharge."
+   },
+   {
+    "code": "99",
+    "desc": "Others",
+    "active": true,
+    "remarks": "Form label: Others."
+   },
+   {
+    "code": "3",
+    "desc": "Cervical dilatation",
+    "active": true,
+    "remarks": "Not on the July 2026 form; kept for backward compatibility."
+   },
+   {
+    "code": "5",
+    "desc": "Pelvic Examination (see remarks)",
+    "active": true,
+    "remarks": "Form label: Pelvic Examination if done, specify."
+   }
+  ]
+ },
+ "PE Digital Rectal Exam": {
+  "selection": "Multiple",
+  "codeFormat": "Numeric text; 99 = Others",
+  "codes": [
+   {
+    "code": "1",
+    "desc": "Essentially normal",
+    "active": true,
+    "remarks": "Form label: Essentially normal."
+   },
+   {
+    "code": "99",
+    "desc": "Others",
+    "active": true,
+    "remarks": "Form label: Others."
+   }
+  ]
+ },
+ "PE Neurological": {
+  "selection": "Multiple",
+  "codeFormat": "Numeric text; 99 = Others",
+  "codes": [
+   {
+    "code": "6",
+    "desc": "Essentially normal",
+    "active": true,
+    "remarks": "Form label: Essentially normal."
+   },
+   {
+    "code": "7",
+    "desc": "Abnormal gait",
+    "active": true,
+    "remarks": "Form label: Abnormal gait."
+   },
+   {
+    "code": "8",
+    "desc": "Abnormal position sense",
+    "active": true,
+    "remarks": "Form label: Abnormal position sense."
+   },
+   {
+    "code": "9",
+    "desc": "Abnormal sensation",
+    "active": true,
+    "remarks": "Form label: Abnormal/decreased sensation."
+   },
+   {
+    "code": "10",
+    "desc": "Abnormal reflex(es)",
+    "active": true,
+    "remarks": "Form label: Abnormal reflex(es)."
+   },
+   {
+    "code": "11",
+    "desc": "Poor/altered memory",
+    "active": true,
+    "remarks": "Form label: Poor/altered memory."
+   },
+   {
+    "code": "12",
+    "desc": "Poor muscle tone/strength",
+    "active": true,
+    "remarks": "Form label: Poor muscle tone/strength."
+   },
+   {
+    "code": "13",
+    "desc": "Poor coordination",
+    "active": true,
+    "remarks": "Form label: Poor coordination."
+   },
+   {
+    "code": "99",
+    "desc": "Others",
+    "active": true,
+    "remarks": "Form label: Others."
+   }
+  ]
+ },
+ "Counseling Health Education": {
+  "selection": "Multiple",
+  "codeFormat": "Numeric text; 0 = Not applicable",
+  "codes": [
+   {
+    "code": "1",
+    "desc": "Breastfeeding Program Education",
+    "active": false,
+    "remarks": "Legacy value; not on the July 2026 form. Set to inactive (0); kept for backward compatibility."
+   },
+   {
+    "code": "2",
+    "desc": "Counselling for Smoking Cessation",
+    "active": false,
+    "remarks": "Legacy value; not on the July 2026 form. Set to inactive (0); kept for backward compatibility."
+   },
+   {
+    "code": "3",
+    "desc": "Counselling for Lifestyle Modification",
+    "active": false,
+    "remarks": "Legacy value; not on the July 2026 form. Set to inactive (0); kept for backward compatibility."
+   },
+   {
+    "code": "4",
+    "desc": "Oral Check-up and Prophylaxis",
+    "active": false,
+    "remarks": "Legacy value; not on the July 2026 form. Set to inactive (0); kept for backward compatibility."
+   },
+   {
+    "code": "0",
+    "desc": "Not applicable",
+    "active": false,
+    "remarks": "Legacy value; not on the July 2026 form. Set to inactive (0); kept for backward compatibility."
+   },
+   {
+    "code": "5",
+    "desc": "Healthy Diet and Proper Nutrition Counselling",
+    "active": true,
+    "remarks": "Form label: Healthy diet and proper nutrition."
+   },
+   {
+    "code": "6",
+    "desc": "Weight Management Counselling",
+    "active": true,
+    "remarks": "Form label: Weight management."
+   },
+   {
+    "code": "7",
+    "desc": "Physical Activity and Exercise Counselling",
+    "active": true,
+    "remarks": "Form label: Adequate physical activity and exercise."
+   },
+   {
+    "code": "8",
+    "desc": "Healthy Sleep Habits Counselling",
+    "active": true,
+    "remarks": "Form label: Healthy sleeping habits."
+   },
+   {
+    "code": "9",
+    "desc": "Alcohol/Tobacco/Vaping/Illicit Substance Cessation Counselling",
+    "active": true,
+    "remarks": "Form label: Avoiding/cessation of harmful use of alcohol, tobacco smoking, vaping, and illicit substances."
+   },
+   {
+    "code": "10",
+    "desc": "Screen Time Reduction Counselling",
+    "active": true,
+    "remarks": "Form label: Reducing screen time."
+   },
+   {
+    "code": "11",
+    "desc": "Injury Prevention Counselling",
+    "active": true,
+    "remarks": "Form label: Injury prevention measures."
+   },
+   {
+    "code": "12",
+    "desc": "Safe Sexual Practices and Reproductive Health Counselling",
+    "active": true,
+    "remarks": "Form label: Safe sexual practices and reproductive health."
+   },
+   {
+    "code": "13",
+    "desc": "Self-Care and Mental Health Advice",
+    "active": true,
+    "remarks": "Form label: Self-care and mental health advice."
+   },
+   {
+    "code": "14",
+    "desc": "Appropriate Health-Seeking Behavior Counselling",
+    "active": true,
+    "remarks": "Form label: Appropriate health seeking behaviors."
+   },
+   {
+    "code": "15",
+    "desc": "Medication Adherence Counselling",
+    "active": true,
+    "remarks": "Form label: Adherence to maintenance medications (as applicable)."
+   },
+   {
+    "code": "16",
+    "desc": "Routine Vaccination Counselling/Education",
+    "active": true,
+    "remarks": "Form label: Routine vaccination."
+   },
+   {
+    "code": "17",
+    "desc": "Personal hygiene and dental care",
+    "active": true,
+    "remarks": "Form label: Personal hygiene and dental care. New code; replaces the TBD row. Legacy 4 Oral Check-up and Prophylaxis (inactive) covered dental care only."
+   }
+  ]
+ },
+ "Diagnostic Examination": {
+  "selection": "Multiple",
+  "codeFormat": "Numeric text; 0 = Not Applicable; 99 = Others",
+  "codes": [
+   {
+    "code": "1",
+    "desc": "CBC with platelet count only",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "2",
+    "desc": "Urinalysis",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "3",
+    "desc": "Fecalysis",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "4",
+    "desc": "Chest X-Ray",
+    "active": true,
+    "remarks": "Imaging"
+   },
+   {
+    "code": "5",
+    "desc": "Sputum Smear Microscopy",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "6",
+    "desc": "Lipid Profile",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "7",
+    "desc": "Fasting Blood Sugar (FBS)",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "8",
+    "desc": "Serum Creatinine",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "9",
+    "desc": "12-Lead ECG",
+    "active": true,
+    "remarks": "Imaging"
+   },
+   {
+    "code": "13",
+    "desc": "Pap Smear Cytology (Cervical)",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "14",
+    "desc": "Oral Glucose Tolerance Test (OGTT)",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "15",
+    "desc": "Fecal Occult Blood Test (FOBT)",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "18",
+    "desc": "HbA1C",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "24",
+    "desc": "HIV Rapid Diagnostic Test",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "25",
+    "desc": "Hepatitis B Surface Antigen (HBsAg) Test",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "28",
+    "desc": "Rapid Blood Test using Filariasis Test Strip",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "30",
+    "desc": "Urine HCG Pregnancy Test",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "31",
+    "desc": "Visual Inspection with Acetic Acid (VIA)",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "35",
+    "desc": "Colonoscopy",
+    "active": true,
+    "remarks": "Imaging"
+   },
+   {
+    "code": "39",
+    "desc": "Alpha Fetoprotein (AFP)",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "42",
+    "desc": "Urinary Albumin and Urinary Creatinine",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "43",
+    "desc": "Rapid Plasma Reagin (RPR)",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "44",
+    "desc": "VDRL (Venereal Disease Research Laboratory)",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "45",
+    "desc": "Blood Smear Microscopy for Malaria",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "46",
+    "desc": "Blood Smear Microscopy for Filariasis",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "47",
+    "desc": "Fecalysis using Kato-Katz Technique",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "48",
+    "desc": "Alanine Aminotransferase (ALT)/SGPT",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "49",
+    "desc": "Aspartate Aminotransferase (AST)/SGOT",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "50",
+    "desc": "Low Dose Chest CT Scan",
+    "active": true,
+    "remarks": "Imaging"
+   },
+   {
+    "code": "52",
+    "desc": "Spirometry",
+    "active": true,
+    "remarks": "Imaging"
+   },
+   {
+    "code": "53",
+    "desc": "Alkaline Phosphatase (ALP)",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "54",
+    "desc": "Serum Albumin",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "55",
+    "desc": "Serum Electrolytes (Sodium, Potassium, Chloride, Calcium, Phosphorus)",
+    "active": true,
+    "remarks": "Laboratory"
+   },
+   {
+    "code": "99",
+    "desc": "Others",
+    "active": true,
+    "remarks": "Laboratory or Imaging"
+   }
+  ]
+ },
+ "Diagnostic Services Option": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "N",
+    "desc": "No",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "Y",
+    "desc": "Yes (proceed to the Diagnostic Request Form, Annex C)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "R",
+    "desc": "Yes, with diagnostic results (proceed to the Diagnostic Results Form, Annex D)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Routine Immunization Status": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Complete for Age",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Incomplete vaccination",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Needs catch-up for vaccination",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "Unrecalled vaccination",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Vaccine": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text; 99 = Others",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "BCG",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Hepatitis B Vaccine",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Pentavalent vaccine (DPT-HiB-Hep B)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "Inactivated Polio Vaccine",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "05",
+    "desc": "Oral Polio Vaccine",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "06",
+    "desc": "Measles Mumps Rubella Vaccine (MMR)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "07",
+    "desc": "Pneumococcal Conjugate Vaccine (PCV)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "08",
+    "desc": "Rotavirus",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "09",
+    "desc": "Inactivated Influenza Vaccine",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "10",
+    "desc": "Hepatitis A Vaccine",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "11",
+    "desc": "Varicella",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "12",
+    "desc": "Typhoid",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "13",
+    "desc": "Japanese Encephalitis",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "14",
+    "desc": "Meningococcal",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "15",
+    "desc": "Measles-Rubella and Tetanus diphtheria (Mr-Td) or Measles only",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "16",
+    "desc": "Human Papillomavirus (HPV)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "17",
+    "desc": "COVID-19 vaccine",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "99",
+    "desc": "Others (specify in vaccine_other_spec)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Vaccination Status": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Complete",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Incomplete",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Not Given",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "Unrecalled",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Milestone Visit Age": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "4-month",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "6-month",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "9-month",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "12-month",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "05",
+    "desc": "15-month",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "06",
+    "desc": "18-month",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "07",
+    "desc": "2-year",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "08",
+    "desc": "2.5-year",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "09",
+    "desc": "Yearly visit (up to 5 years old)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Developmental Danger Sign": {
+  "selection": "Multiple",
+  "codeFormat": "2-letter domain prefix + 2 digits (GM, FM, LG, CG, PS)",
+  "codes": [
+   {
+    "code": "GM01",
+    "desc": "6-month: Does not pull up to sit",
+    "active": true,
+    "remarks": "Domain: Gross Motor (field gross_motor_danger_signs)."
+   },
+   {
+    "code": "GM02",
+    "desc": "6-month: Does not roll over",
+    "active": true,
+    "remarks": "Domain: Gross Motor (field gross_motor_danger_signs)."
+   },
+   {
+    "code": "GM03",
+    "desc": "9-month: Does not sit without support",
+    "active": true,
+    "remarks": "Domain: Gross Motor (field gross_motor_danger_signs)."
+   },
+   {
+    "code": "GM04",
+    "desc": "12-month: Does not stand while holding on",
+    "active": true,
+    "remarks": "Domain: Gross Motor (field gross_motor_danger_signs)."
+   },
+   {
+    "code": "GM05",
+    "desc": "15-month: Not walking",
+    "active": true,
+    "remarks": "Domain: Gross Motor (field gross_motor_danger_signs)."
+   },
+   {
+    "code": "GM06",
+    "desc": "2-year: Not climbing up or down the stairs",
+    "active": true,
+    "remarks": "Domain: Gross Motor (field gross_motor_danger_signs)."
+   },
+   {
+    "code": "GM07",
+    "desc": "2.5-year: Not jumping with both feet",
+    "active": true,
+    "remarks": "Domain: Gross Motor (field gross_motor_danger_signs)."
+   },
+   {
+    "code": "GM08",
+    "desc": "Yearly (3 years): Unable to stand on one foot momentarily",
+    "active": true,
+    "remarks": "Domain: Gross Motor (field gross_motor_danger_signs)."
+   },
+   {
+    "code": "GM09",
+    "desc": "Yearly (4 years): Not hopping",
+    "active": true,
+    "remarks": "Domain: Gross Motor (field gross_motor_danger_signs)."
+   },
+   {
+    "code": "FM01",
+    "desc": "4-month: Persistence of grasp reflex",
+    "active": true,
+    "remarks": "Domain: Fine Motor (field fine_motor_danger_signs)."
+   },
+   {
+    "code": "FM02",
+    "desc": "6-month: Unable to hold a rattle",
+    "active": true,
+    "remarks": "Domain: Fine Motor (field fine_motor_danger_signs)."
+   },
+   {
+    "code": "FM03",
+    "desc": "9-month: Unable to hold an object in each hand",
+    "active": true,
+    "remarks": "Domain: Fine Motor (field fine_motor_danger_signs)."
+   },
+   {
+    "code": "FM04",
+    "desc": "12-month: Absence of pincer grasp",
+    "active": true,
+    "remarks": "Domain: Fine Motor (field fine_motor_danger_signs)."
+   },
+   {
+    "code": "FM05",
+    "desc": "15-month: Unable to put in or take out",
+    "active": true,
+    "remarks": "Domain: Fine Motor (field fine_motor_danger_signs)."
+   },
+   {
+    "code": "FM06",
+    "desc": "2-year: Unable to remove socks or gloves alone",
+    "active": true,
+    "remarks": "Domain: Fine Motor (field fine_motor_danger_signs)."
+   },
+   {
+    "code": "FM07",
+    "desc": "2-year: Unable to stack five blocks, not scribbling",
+    "active": true,
+    "remarks": "Domain: Fine Motor (field fine_motor_danger_signs)."
+   },
+   {
+    "code": "FM08",
+    "desc": "2.5-year: Not turning a single page of a book",
+    "active": true,
+    "remarks": "Domain: Fine Motor (field fine_motor_danger_signs)."
+   },
+   {
+    "code": "FM09",
+    "desc": "Yearly (3 years): Unable to stack eight blocks or draw a straight line",
+    "active": true,
+    "remarks": "Domain: Fine Motor (field fine_motor_danger_signs)."
+   },
+   {
+    "code": "FM10",
+    "desc": "Yearly (4 years): Unable to stack ten blocks or copy a circle",
+    "active": true,
+    "remarks": "Domain: Fine Motor (field fine_motor_danger_signs)."
+   },
+   {
+    "code": "FM11",
+    "desc": "Yearly (4.5 years): Unable to copy a square",
+    "active": true,
+    "remarks": "Domain: Fine Motor (field fine_motor_danger_signs)."
+   },
+   {
+    "code": "LG01",
+    "desc": "6-month: Not babbling",
+    "active": true,
+    "remarks": "Domain: Language (field language_danger_signs)."
+   },
+   {
+    "code": "LG02",
+    "desc": "9-month: Not saying \"da\" or \"ba\"",
+    "active": true,
+    "remarks": "Domain: Language (field language_danger_signs)."
+   },
+   {
+    "code": "LG03",
+    "desc": "12-month: Not saying \"dada\" or \"baba\"",
+    "active": true,
+    "remarks": "Domain: Language (field language_danger_signs)."
+   },
+   {
+    "code": "LG04",
+    "desc": "18-month: Has less than three words with meaning",
+    "active": true,
+    "remarks": "Domain: Language (field language_danger_signs)."
+   },
+   {
+    "code": "LG05",
+    "desc": "18-month: Unable to achieve shared attention",
+    "active": true,
+    "remarks": "Domain: Language (field language_danger_signs)."
+   },
+   {
+    "code": "LG06",
+    "desc": "2-year: No two-word phrases or repetition of phrases",
+    "active": true,
+    "remarks": "Domain: Language (field language_danger_signs)."
+   },
+   {
+    "code": "LG07",
+    "desc": "2.5-year: Not using at least one personal pronoun",
+    "active": true,
+    "remarks": "Domain: Language (field language_danger_signs)."
+   },
+   {
+    "code": "LG08",
+    "desc": "Yearly (3 years): Speech only half understandable",
+    "active": true,
+    "remarks": "Domain: Language (field language_danger_signs)."
+   },
+   {
+    "code": "LG09",
+    "desc": "Yearly (4 years): Does not understand prepositions",
+    "active": true,
+    "remarks": "Domain: Language (field language_danger_signs)."
+   },
+   {
+    "code": "CG01",
+    "desc": "4-month: Not alert to mother with special interest",
+    "active": true,
+    "remarks": "Domain: Cognitive (field cognitive_danger_signs)."
+   },
+   {
+    "code": "CG02",
+    "desc": "6-month: Not searching for dropped object",
+    "active": true,
+    "remarks": "Domain: Cognitive (field cognitive_danger_signs)."
+   },
+   {
+    "code": "CG03",
+    "desc": "9-month: No interest in peek-a-boo",
+    "active": true,
+    "remarks": "Domain: Cognitive (field cognitive_danger_signs)."
+   },
+   {
+    "code": "CG04",
+    "desc": "12-month: Does not search for hidden objects",
+    "active": true,
+    "remarks": "Domain: Cognitive (field cognitive_danger_signs)."
+   },
+   {
+    "code": "CG05",
+    "desc": "15-month: No interest in cause-and-effect games",
+    "active": true,
+    "remarks": "Domain: Cognitive (field cognitive_danger_signs)."
+   },
+   {
+    "code": "CG06",
+    "desc": "2-year: Does not categorize similarities",
+    "active": true,
+    "remarks": "Domain: Cognitive (field cognitive_danger_signs)."
+   },
+   {
+    "code": "CG07",
+    "desc": "Yearly (3 years): Does not know own full name",
+    "active": true,
+    "remarks": "Domain: Cognitive (field cognitive_danger_signs)."
+   },
+   {
+    "code": "CG08",
+    "desc": "Yearly (4 years): Cannot pick shorter or longer of two lines",
+    "active": true,
+    "remarks": "Domain: Cognitive (field cognitive_danger_signs)."
+   },
+   {
+    "code": "CG09",
+    "desc": "Yearly (4.5 years): Cannot count sequentially",
+    "active": true,
+    "remarks": "Domain: Cognitive (field cognitive_danger_signs)."
+   },
+   {
+    "code": "PS01",
+    "desc": "4-month: Not smiling",
+    "active": true,
+    "remarks": "Domain: Psychosocial (field psychosocial_danger_signs)."
+   },
+   {
+    "code": "PS02",
+    "desc": "6-month: Not laughing in playful situations",
+    "active": true,
+    "remarks": "Domain: Psychosocial (field psychosocial_danger_signs)."
+   },
+   {
+    "code": "PS03",
+    "desc": "12-month: Hard to console, stiffens when approached",
+    "active": true,
+    "remarks": "Domain: Psychosocial (field psychosocial_danger_signs)."
+   },
+   {
+    "code": "PS04",
+    "desc": "2-year: Kicks, bites, and screams easily and without provocation",
+    "active": true,
+    "remarks": "Domain: Psychosocial (field psychosocial_danger_signs)."
+   },
+   {
+    "code": "PS05",
+    "desc": "2-year: Rocks back and forth in crib",
+    "active": true,
+    "remarks": "Domain: Psychosocial (field psychosocial_danger_signs)."
+   },
+   {
+    "code": "PS06",
+    "desc": "2-year: No eye contact or engagement with other children",
+    "active": true,
+    "remarks": "Domain: Psychosocial (field psychosocial_danger_signs)."
+   },
+   {
+    "code": "PS07",
+    "desc": "Yearly: In constant motion",
+    "active": true,
+    "remarks": "Domain: Psychosocial (field psychosocial_danger_signs)."
+   },
+   {
+    "code": "PS08",
+    "desc": "Yearly: Resists discipline",
+    "active": true,
+    "remarks": "Domain: Psychosocial (field psychosocial_danger_signs)."
+   },
+   {
+    "code": "PS09",
+    "desc": "Yearly: Does not play with other children",
+    "active": true,
+    "remarks": "Domain: Psychosocial (field psychosocial_danger_signs)."
+   }
+  ]
+ },
+ "SMR Assessment Result": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "At par with age",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Delayed puberty (more than 12 years old)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Early puberty",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "HEADSSS Education Employment": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Estudyante o nag-aaral (student)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Nagtratrabaho (working)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Hindi nag-aaral o hindi nagtratrabaho (not studying and not working)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "HEADSSS Relationship Status": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Walang asawa, walang karelasyon (no spouse, no partner)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "May kinakasama o live-in (living with a partner)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "May asawa o kasal (married)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "HEADSSS Living Arrangement": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Naninirahan kasama ang mga magulang (living with parents)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Iba pang kasamahan sa bahay bukod sa magulang (other household members aside from parents; specify in rh_living_arrangement_other_spec)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Naninirahan mag-isa (living alone)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "HEADSSS Guide Question": {
+  "selection": "Multiple",
+  "codeFormat": "2-letter domain prefix + 2 digits",
+  "codes": [
+   {
+    "code": "HM01",
+    "desc": "With whom do you live? Describe your home situation.",
+    "active": true,
+    "remarks": "Domain: Home (field headsss_home_questions)."
+   },
+   {
+    "code": "HM02",
+    "desc": "Are there any problems within your family that directly or indirectly concerns you?",
+    "active": true,
+    "remarks": "Domain: Home (field headsss_home_questions)."
+   },
+   {
+    "code": "ED01",
+    "desc": "How are things for you at school/work? Are you having failures or problems?",
+    "active": true,
+    "remarks": "Domain: Education/Employment (field headsss_education_questions)."
+   },
+   {
+    "code": "ED02",
+    "desc": "How is your relationship with teachers, fellow classmates or employees?",
+    "active": true,
+    "remarks": "Domain: Education/Employment (field headsss_education_questions)."
+   },
+   {
+    "code": "ET01",
+    "desc": "On a normal day, how many meals do you have? What do you eat?",
+    "active": true,
+    "remarks": "Domain: Eating (field headsss_eating_questions)."
+   },
+   {
+    "code": "ET02",
+    "desc": "Has somebody pointed out that you have gained weight or lost weight?",
+    "active": true,
+    "remarks": "Domain: Eating (field headsss_eating_questions)."
+   },
+   {
+    "code": "AC01",
+    "desc": "What do you do in your free time? Whom do you spend your time with?",
+    "active": true,
+    "remarks": "Domain: Activities (field headsss_activities_questions)."
+   },
+   {
+    "code": "AC02",
+    "desc": "Do you participate in sports activities in school or community or exercise regularly?",
+    "active": true,
+    "remarks": "Domain: Activities (field headsss_activities_questions)."
+   },
+   {
+    "code": "DR01",
+    "desc": "Have you ever used tobacco/vape? Alcohol? Other substances?",
+    "active": true,
+    "remarks": "Domain: Drugs/Smoking/Alcohol (field headsss_drugs_questions)."
+   },
+   {
+    "code": "DR02",
+    "desc": "If YES, are you using them currently? How much? How heavily?",
+    "active": true,
+    "remarks": "Domain: Drugs/Smoking/Alcohol (field headsss_drugs_questions)."
+   },
+   {
+    "code": "SX01",
+    "desc": "Have you ever had sex, if yes, are you sexually active now?",
+    "active": true,
+    "remarks": "Domain: Sexuality (field headsss_sexuality_questions)."
+   },
+   {
+    "code": "SX02",
+    "desc": "Do you protect yourself from infection or becoming pregnant or getting someone pregnant? Were you forced to have sex?",
+    "active": true,
+    "remarks": "Domain: Sexuality (field headsss_sexuality_questions)."
+   },
+   {
+    "code": "SD01",
+    "desc": "Are you stressed? Sad or depressed in any way? Feeling anxious",
+    "active": true,
+    "remarks": "Domain: Suicide/Depression (field headsss_suicide_depression_questions)."
+   },
+   {
+    "code": "SD02",
+    "desc": "Have you ever thought of hurting yourself or ending your life?",
+    "active": true,
+    "remarks": "Domain: Suicide/Depression (field headsss_suicide_depression_questions). If the answer is Yes, set headsss_urgent_referral_flag = Y."
+   },
+   {
+    "code": "SF01",
+    "desc": "Do you feel safe at home? At work? At school? In your neighborhood?",
+    "active": true,
+    "remarks": "Domain: Safety (field headsss_safety_questions)."
+   },
+   {
+    "code": "SF02",
+    "desc": "Do you wear a seatbelt when riding a car? A helmet when riding a motorbike?",
+    "active": true,
+    "remarks": "Domain: Safety (field headsss_safety_questions)."
+   }
+  ]
+ },
+ "HEADSSS Red Flag": {
+  "selection": "Multiple",
+  "codeFormat": "2-letter domain prefix + 2 digits; xx00 = None",
+  "codes": [
+   {
+    "code": "HM00",
+    "desc": "None",
+    "active": true,
+    "remarks": "Domain: Home (field headsss_home_red_flags). Cannot be combined with other codes."
+   },
+   {
+    "code": "HM01",
+    "desc": "Conflicted/negative relationship with parent(s)/guardian",
+    "active": true,
+    "remarks": "Domain: Home (field headsss_home_red_flags)."
+   },
+   {
+    "code": "HM02",
+    "desc": "Absent or excessive rules or supervision",
+    "active": true,
+    "remarks": "Domain: Home (field headsss_home_red_flags)."
+   },
+   {
+    "code": "HM03",
+    "desc": "Poor communication",
+    "active": true,
+    "remarks": "Domain: Home (field headsss_home_red_flags)."
+   },
+   {
+    "code": "HM04",
+    "desc": "Caring adults cannot be identified",
+    "active": true,
+    "remarks": "Domain: Home (field headsss_home_red_flags)."
+   },
+   {
+    "code": "HM05",
+    "desc": "Uncomfortable asking parent(s)/guardian(s) for help",
+    "active": true,
+    "remarks": "Domain: Home (field headsss_home_red_flags)."
+   },
+   {
+    "code": "HM06",
+    "desc": "No access to potable water and/or no comfort room",
+    "active": true,
+    "remarks": "Domain: Home (field headsss_home_red_flags)."
+   },
+   {
+    "code": "HM07",
+    "desc": "Exposure to hazardous chemicals or wastes",
+    "active": true,
+    "remarks": "Domain: Home (field headsss_home_red_flags)."
+   },
+   {
+    "code": "HM08",
+    "desc": "Exposure to dangerous weapons",
+    "active": true,
+    "remarks": "Domain: Home (field headsss_home_red_flags)."
+   },
+   {
+    "code": "ED00",
+    "desc": "None",
+    "active": true,
+    "remarks": "Domain: Education/Employment (field headsss_education_red_flags). Cannot be combined with other codes."
+   },
+   {
+    "code": "ED01",
+    "desc": "Belief that school is boring, useless, and/or unsafe",
+    "active": true,
+    "remarks": "Domain: Education/Employment (field headsss_education_red_flags)."
+   },
+   {
+    "code": "ED02",
+    "desc": "Isolated, disengaged, or discriminated in school",
+    "active": true,
+    "remarks": "Domain: Education/Employment (field headsss_education_red_flags)."
+   },
+   {
+    "code": "ED03",
+    "desc": "Belief that teachers and school mistreat him/her",
+    "active": true,
+    "remarks": "Domain: Education/Employment (field headsss_education_red_flags)."
+   },
+   {
+    "code": "ED04",
+    "desc": "Low or extremely high academic expectations from parent(s)/guardian(s)",
+    "active": true,
+    "remarks": "Domain: Education/Employment (field headsss_education_red_flags)."
+   },
+   {
+    "code": "ED05",
+    "desc": "Poor school performance/attendance/grades",
+    "active": true,
+    "remarks": "Domain: Education/Employment (field headsss_education_red_flags)."
+   },
+   {
+    "code": "ED06",
+    "desc": "Education is not seen as part of her/his future life",
+    "active": true,
+    "remarks": "Domain: Education/Employment (field headsss_education_red_flags)."
+   },
+   {
+    "code": "ED07",
+    "desc": "20 hours or more per week of work",
+    "active": true,
+    "remarks": "Domain: Education/Employment (field headsss_education_red_flags)."
+   },
+   {
+    "code": "ET00",
+    "desc": "None",
+    "active": true,
+    "remarks": "Domain: Eating (field headsss_eating_red_flags). Cannot be combined with other codes."
+   },
+   {
+    "code": "ET01",
+    "desc": "Extreme dissatisfaction with appearance or weight",
+    "active": true,
+    "remarks": "Domain: Eating (field headsss_eating_red_flags)."
+   },
+   {
+    "code": "ET02",
+    "desc": "Inadequate nutrition (High Sugar, High Fat/high salt, and/or Low fiber)",
+    "active": true,
+    "remarks": "Domain: Eating (field headsss_eating_red_flags)."
+   },
+   {
+    "code": "ET03",
+    "desc": "Inadequate sleep",
+    "active": true,
+    "remarks": "Domain: Eating (field headsss_eating_red_flags)."
+   },
+   {
+    "code": "ET04",
+    "desc": "Excessive preoccupation with diet",
+    "active": true,
+    "remarks": "Domain: Eating (field headsss_eating_red_flags)."
+   },
+   {
+    "code": "AC00",
+    "desc": "None",
+    "active": true,
+    "remarks": "Domain: Activities (field headsss_activities_red_flags). Cannot be combined with other codes."
+   },
+   {
+    "code": "AC01",
+    "desc": "Sedentary (does not achieve at least 30 min/day for 5 days a week (2.5 hours per week))",
+    "active": true,
+    "remarks": "Domain: Activities (field headsss_activities_red_flags)."
+   },
+   {
+    "code": "AC02",
+    "desc": "Lack of supervision in school or after school",
+    "active": true,
+    "remarks": "Domain: Activities (field headsss_activities_red_flags)."
+   },
+   {
+    "code": "AC03",
+    "desc": "Engaged in risky and/or harmful behaviors",
+    "active": true,
+    "remarks": "Domain: Activities (field headsss_activities_red_flags)."
+   },
+   {
+    "code": "AC04",
+    "desc": "Isolated or disconnected from peers/community/family",
+    "active": true,
+    "remarks": "Domain: Activities (field headsss_activities_red_flags)."
+   },
+   {
+    "code": "AC05",
+    "desc": "Overscheduled and without down time",
+    "active": true,
+    "remarks": "Domain: Activities (field headsss_activities_red_flags)."
+   },
+   {
+    "code": "AC06",
+    "desc": "Inadequate sleep",
+    "active": true,
+    "remarks": "Domain: Activities (field headsss_activities_red_flags)."
+   },
+   {
+    "code": "DR00",
+    "desc": "None",
+    "active": true,
+    "remarks": "Domain: Drugs/Smoking/Alcohol (field headsss_drugs_red_flags). Cannot be combined with other codes."
+   },
+   {
+    "code": "DR01",
+    "desc": "Substance use by peers",
+    "active": true,
+    "remarks": "Domain: Drugs/Smoking/Alcohol (field headsss_drugs_red_flags)."
+   },
+   {
+    "code": "DR02",
+    "desc": "Substance use by parent(s)/family member(s)/guardian(s)",
+    "active": true,
+    "remarks": "Domain: Drugs/Smoking/Alcohol (field headsss_drugs_red_flags)."
+   },
+   {
+    "code": "DR03",
+    "desc": "Early, intense, and/or consistent substance involvement",
+    "active": true,
+    "remarks": "Domain: Drugs/Smoking/Alcohol (field headsss_drugs_red_flags)."
+   },
+   {
+    "code": "DR04",
+    "desc": "History of recreational drug intake",
+    "active": true,
+    "remarks": "Domain: Drugs/Smoking/Alcohol (field headsss_drugs_red_flags)."
+   },
+   {
+    "code": "DR05",
+    "desc": "Current recreational drug user",
+    "active": true,
+    "remarks": "Domain: Drugs/Smoking/Alcohol (field headsss_drugs_red_flags)."
+   },
+   {
+    "code": "DR06",
+    "desc": "Current smoker and/or Vape user",
+    "active": true,
+    "remarks": "Domain: Drugs/Smoking/Alcohol (field headsss_drugs_red_flags)."
+   },
+   {
+    "code": "DR07",
+    "desc": "Alcohol Binge Drinker",
+    "active": true,
+    "remarks": "Domain: Drugs/Smoking/Alcohol (field headsss_drugs_red_flags)."
+   },
+   {
+    "code": "SX00",
+    "desc": "None",
+    "active": true,
+    "remarks": "Domain: Sexuality (field headsss_sexuality_red_flags). Cannot be combined with other codes."
+   },
+   {
+    "code": "SX01",
+    "desc": "Early coitarche or sexual activity",
+    "active": true,
+    "remarks": "Domain: Sexuality (field headsss_sexuality_red_flags)."
+   },
+   {
+    "code": "SX02",
+    "desc": "History of pregnancy/gotten someone pregnant",
+    "active": true,
+    "remarks": "Domain: Sexuality (field headsss_sexuality_red_flags)."
+   },
+   {
+    "code": "SX03",
+    "desc": "History of STDs",
+    "active": true,
+    "remarks": "Domain: Sexuality (field headsss_sexuality_red_flags)."
+   },
+   {
+    "code": "SX04",
+    "desc": "History of sexual assault or abuse",
+    "active": true,
+    "remarks": "Domain: Sexuality (field headsss_sexuality_red_flags)."
+   },
+   {
+    "code": "SX05",
+    "desc": "Sex and/or mouth-to-genital contact w/o condom",
+    "active": true,
+    "remarks": "Domain: Sexuality (field headsss_sexuality_red_flags)."
+   },
+   {
+    "code": "SX06",
+    "desc": "Having anal sex or a partner who does",
+    "active": true,
+    "remarks": "Domain: Sexuality (field headsss_sexuality_red_flags)."
+   },
+   {
+    "code": "SX07",
+    "desc": "Multiple sexual partner",
+    "active": true,
+    "remarks": "Domain: Sexuality (field headsss_sexuality_red_flags)."
+   },
+   {
+    "code": "SX08",
+    "desc": "High-risk sexual partner (injects drugs, among others)",
+    "active": true,
+    "remarks": "Domain: Sexuality (field headsss_sexuality_red_flags)."
+   },
+   {
+    "code": "SX09",
+    "desc": "Sex worker or job w/ high risk for STDS",
+    "active": true,
+    "remarks": "Domain: Sexuality (field headsss_sexuality_red_flags)."
+   },
+   {
+    "code": "SD00",
+    "desc": "None",
+    "active": true,
+    "remarks": "Domain: Suicide/Depression (field headsss_suicide_depression_red_flags). Cannot be combined with other codes."
+   },
+   {
+    "code": "SD01",
+    "desc": "Current depression/isolation/disengagement",
+    "active": true,
+    "remarks": "Domain: Suicide/Depression (field headsss_suicide_depression_red_flags)."
+   },
+   {
+    "code": "SD02",
+    "desc": "Current suicidal ideation",
+    "active": true,
+    "remarks": "Domain: Suicide/Depression (field headsss_suicide_depression_red_flags)."
+   },
+   {
+    "code": "SD03",
+    "desc": "History of suicide attempt and/or major trauma",
+    "active": true,
+    "remarks": "Domain: Suicide/Depression (field headsss_suicide_depression_red_flags)."
+   },
+   {
+    "code": "SD04",
+    "desc": "Family member who committed suicide",
+    "active": true,
+    "remarks": "Domain: Suicide/Depression (field headsss_suicide_depression_red_flags)."
+   },
+   {
+    "code": "SD05",
+    "desc": "Unreasonable expectations from self/others",
+    "active": true,
+    "remarks": "Domain: Suicide/Depression (field headsss_suicide_depression_red_flags)."
+   },
+   {
+    "code": "SD06",
+    "desc": "Intimate partner or gender-based violence",
+    "active": true,
+    "remarks": "Domain: Suicide/Depression (field headsss_suicide_depression_red_flags)."
+   },
+   {
+    "code": "SD07",
+    "desc": "Maltreatment or Neglect",
+    "active": true,
+    "remarks": "Domain: Suicide/Depression (field headsss_suicide_depression_red_flags)."
+   },
+   {
+    "code": "SD08",
+    "desc": "Symptoms of Depression",
+    "active": true,
+    "remarks": "Domain: Suicide/Depression (field headsss_suicide_depression_red_flags)."
+   },
+   {
+    "code": "SD09",
+    "desc": "Symptoms of Anxiety",
+    "active": true,
+    "remarks": "Domain: Suicide/Depression (field headsss_suicide_depression_red_flags)."
+   },
+   {
+    "code": "SF00",
+    "desc": "None",
+    "active": true,
+    "remarks": "Domain: Safety (field headsss_safety_red_flags). Cannot be combined with other codes."
+   },
+   {
+    "code": "SF01",
+    "desc": "No consistent seat belt and protective gear usage",
+    "active": true,
+    "remarks": "Domain: Safety (field headsss_safety_red_flags)."
+   },
+   {
+    "code": "SF02",
+    "desc": "Easy access to weapons or carrying weapons",
+    "active": true,
+    "remarks": "Domain: Safety (field headsss_safety_red_flags)."
+   },
+   {
+    "code": "SF03",
+    "desc": "Victimization through family, intimate partner, gang",
+    "active": true,
+    "remarks": "Domain: Safety (field headsss_safety_red_flags)."
+   },
+   {
+    "code": "SF04",
+    "desc": "Victimization through school violence/bullying",
+    "active": true,
+    "remarks": "Domain: Safety (field headsss_safety_red_flags)."
+   },
+   {
+    "code": "SF05",
+    "desc": "Violence present at workplace, not feeling safe at workplace",
+    "active": true,
+    "remarks": "Domain: Safety (field headsss_safety_red_flags)."
+   },
+   {
+    "code": "SF06",
+    "desc": "Violence present at the neighborhood, not feeling safe in the neighborhood",
+    "active": true,
+    "remarks": "Domain: Safety (field headsss_safety_red_flags)."
+   }
+  ]
+ },
+ "BP Measurement Location": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Clinic-based Measurement",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Home-based Measurement",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Recommendation Consent": {
+  "selection": "Single",
+  "codeFormat": "1 letter",
+  "codes": [
+   {
+    "code": "Y",
+    "desc": "Yes",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "N",
+    "desc": "No",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "R",
+    "desc": "Refused",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Diagnostic Test Status": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Done",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Not yet done",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Deferred",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "Waived",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Diagnostic Test Location": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Done within the facility",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Done outside the facility",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Qualitative Test Result": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Negative or Non-Reactive",
+    "active": true,
+    "remarks": "Form labels: Negative; Non-Reactive/Negative; VIA negative."
+   },
+   {
+    "code": "02",
+    "desc": "Positive or Reactive",
+    "active": true,
+    "remarks": "Form labels: Positive; Reactive/Positive; VIA positive."
+   },
+   {
+    "code": "03",
+    "desc": "Invalid or indeterminate",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Microscopy Finding": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Negative or Not Detected",
+    "active": true,
+    "remarks": "Form labels: Negative (sputum); Filarial Parasites NOT DETECTED (filariasis)."
+   },
+   {
+    "code": "02",
+    "desc": "With Findings (specify in the findings field)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Malaria Smear Result": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "No malarial parasites detected",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Positive for Plasmodium falciparum parasites",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Positive for Plasmodium vivax parasites",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "Positive for other Plasmodium sp. parasites",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Kato-Katz Result": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Normal test result or no parasites seen",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Ascaris lumbricoides (EPG)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Schistosoma mansoni (EPG)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "Hookworm (EPG)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "05",
+    "desc": "Trichuris trichiura (EPG)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Kato-Katz Intensity": {
+  "selection": "Single",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Light",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Moderate",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Heavy",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "Not Applicable",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Medicine Drug Grouping": {
+  "selection": "Single",
+  "codeFormat": "Up to 20 characters",
+  "codes": [
+   {
+    "code": "NCD",
+    "desc": "Non-communicable disease medicine",
+    "active": true,
+    "remarks": "Description expanded from the code; confirm."
+   },
+   {
+    "code": "ANTIBIOTIC",
+    "desc": "Antibiotic",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "OTHERS",
+    "desc": "Others",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Referral Type": {
+  "selection": "Multiple",
+  "codeFormat": "2-digit numeric text; 99 = Others",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Refer to specialist",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Refer to other primary care services",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Refer to facility or service",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "Refer to Drug Abuse Treatment and Rehabilitation Center (DATRC)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "05",
+    "desc": "Refer to Mental Health Gap Action Programme (mhGAP)-trained personnel",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "06",
+    "desc": "Refer to Developmental Pediatrician (for pediatric patients)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "07",
+    "desc": "Refer to SPED or Special Needs Education (for pediatric school-age patients)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "08",
+    "desc": "Refer to VAWC desk",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "99",
+    "desc": "Others (specify in referral_others_spec)",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Referral Primary Care Service": {
+  "selection": "Multiple",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Cancer Screening",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "Optometry Services",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Dental Services",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Referral Facility Service": {
+  "selection": "Multiple",
+  "codeFormat": "2-digit numeric text",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "Emergency Care or Services",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "02",
+    "desc": "TB DOTS Center",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "03",
+    "desc": "Animal Bite Center",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "04",
+    "desc": "Severe Acute Malnutrition Treatment Facility",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "05",
+    "desc": "Mental Health Facility",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "06",
+    "desc": "Physical Therapy and Rehabilitation Centers",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Religion": {
+  "selection": "Single",
+  "codeFormat": "Numeric text, 1 to 2 digits (0 to 96); no leading zeros",
+  "codes": [
+   {
+    "code": "0",
+    "desc": "None",
+    "active": true,
+    "remarks": "None. Cannot be combined with another code."
+   },
+   {
+    "code": "1",
+    "desc": "Aglipay",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "2",
+    "desc": "Alliance of Bible Christian Communities of the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "3",
+    "desc": "Assemblies of God",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "4",
+    "desc": "Association of Baptist Churches in Luzon, Visayas, and Mindanao",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "5",
+    "desc": "Association of Fundamental Baptist Churches in the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "6",
+    "desc": "Baptist Conference of the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "7",
+    "desc": "Bible Baptist Church",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "8",
+    "desc": "Bread of Life Ministries",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "9",
+    "desc": "Buddhist",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "10",
+    "desc": "Cathedral of Praise, Incorporated",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "11",
+    "desc": "Charismatic Full Gospel Ministries",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "12",
+    "desc": "Christ the Living Stone Fellowship",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "13",
+    "desc": "Christian and Missionary Alliance Church of the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "14",
+    "desc": "Christian Missions in the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "15",
+    "desc": "Church of Christ",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "16",
+    "desc": "Church of God World Mission in the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "17",
+    "desc": "Church of Jesus Christ of the Latter Day Saints",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "18",
+    "desc": "Church of the Nazarene",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "19",
+    "desc": "Christian Reformed Church in the Philippines, Incorporated",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "20",
+    "desc": "Conservative of the Philippine Baptist Church",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "21",
+    "desc": "Convention of the Philippine Baptist Church",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "22",
+    "desc": "Crusaders of the Divine Church of Christ, Incorporated",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "23",
+    "desc": "Door of Faith",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "24",
+    "desc": "Evangelical Christian Outreach Foundation",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "25",
+    "desc": "Evangelical Free Church of the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "26",
+    "desc": "Evangelical Presbyterian Church",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "27",
+    "desc": "Faith Tabernacle Church (Living Rock Ministries)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "28",
+    "desc": "Filipino Assemblies of the First Born, Incorporated",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "29",
+    "desc": "Foursquare Gospel Church in the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "30",
+    "desc": "Free Believers in Christ Fellowship",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "31",
+    "desc": "Free Methodist Church",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "32",
+    "desc": "Free Mission in the Philippines, Incorporated",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "33",
+    "desc": "General Baptist Churches of the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "34",
+    "desc": "Good News Christian Churches",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "35",
+    "desc": "Higher Ground Baptist Mission",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "36",
+    "desc": "IEMELIF Reform Movement",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "37",
+    "desc": "Iglesia Evangelica Unida de Cristo",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "38",
+    "desc": "Iglesia Evangelista Methodista en Las Islas Filipinas (IEMELIF)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "39",
+    "desc": "Iglesia Filipina Independiente",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "40",
+    "desc": "Iglesia ni Cristo",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "41",
+    "desc": "Iglesia sa Dios Espiritu Santo, Incorporated",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "42",
+    "desc": "Independent Baptist Churches of the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "43",
+    "desc": "Independent Baptist Missionary Fellowship",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "44",
+    "desc": "International One Way Outreach",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "45",
+    "desc": "Islam",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "46",
+    "desc": "Jehovah's Witness",
+    "active": true,
+    "remarks": "Overlaps code 83 (same denomination)."
+   },
+   {
+    "code": "47",
+    "desc": "Jesus Christ Saves Global Outreach",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "48",
+    "desc": "Jesus is Alive Community, Incorporated",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "49",
+    "desc": "Jesus is Lord Church",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "50",
+    "desc": "Jesus Reigns Ministries",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "51",
+    "desc": "Love of Christ International Ministries",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "52",
+    "desc": "Lutheran Church of the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "53",
+    "desc": "Miracle Life Fellowship International",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "54",
+    "desc": "Miracle Revival Church of the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "55",
+    "desc": "Missionary Baptist Churches of the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "56",
+    "desc": "Pentecostal Church of God Asia Mission",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "57",
+    "desc": "Philippine Benevolent Missionaries Association",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "58",
+    "desc": "Philippine Ecumenical Christian Church",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "59",
+    "desc": "Philippine Episcopal Church",
+    "active": true,
+    "remarks": "Spelling as supplied in the source list."
+   },
+   {
+    "code": "60",
+    "desc": "Philippine Evangelical Mission",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "61",
+    "desc": "Philippine General Council of the Assemblies of God",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "62",
+    "desc": "Philippine Good News Ministries",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "63",
+    "desc": "Philippine Grace Gospel",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "64",
+    "desc": "Philippine Independent Catholic Church",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "65",
+    "desc": "Philippine Missionary Fellowship",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "66",
+    "desc": "Philippine Pentecostal Holiness Church",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "67",
+    "desc": "Potter's House Christian Center",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "68",
+    "desc": "Presbyterian Church in the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "69",
+    "desc": "Roman Catholic, including Catholic Charismatic",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "70",
+    "desc": "Salvation Army, Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "71",
+    "desc": "Seventh Day Adventist",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "72",
+    "desc": "Southern Baptist Church",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "73",
+    "desc": "Take the Nation for Jesus Global Ministries (Corpus Christi)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "74",
+    "desc": "Things to Come",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "75",
+    "desc": "UNIDA Evangelical Church",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "76",
+    "desc": "United Church of Christ in the Philippines",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "77",
+    "desc": "United Evangelical Church of the Philippines (Chinese)",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "78",
+    "desc": "Union Espiritista Cristiana de Filipinas, Incorporated",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "79",
+    "desc": "United Methodists Church",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "80",
+    "desc": "United Pentecostal Church (Philippines), Incorporated",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "81",
+    "desc": "Universal Pentecostal Church",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "82",
+    "desc": "Victory Chapel Christian Fellowship",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "83",
+    "desc": "Watch Tower Bible and Tract Society of the Philippines, Incorporated (Jehovah's Witnesses)",
+    "active": true,
+    "remarks": "Overlaps code 46 (same denomination)."
+   },
+   {
+    "code": "84",
+    "desc": "Way of Salvation",
+    "active": true,
+    "remarks": "Near duplicate of code 85."
+   },
+   {
+    "code": "85",
+    "desc": "Way of Salvation Church Incorporated, The",
+    "active": true,
+    "remarks": "Near duplicate of code 84."
+   },
+   {
+    "code": "86",
+    "desc": "Wesleyan Church, The",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "87",
+    "desc": "Word for the World",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "88",
+    "desc": "Word International Ministries, Incorporated",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "89",
+    "desc": "World Missionary Evangelism",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "90",
+    "desc": "Worldwide Church of God",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "91",
+    "desc": "Zion Christian Community Church",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "92",
+    "desc": "Other Baptists",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "93",
+    "desc": "Other Evangelical Churches",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "94",
+    "desc": "Other Methodists",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "95",
+    "desc": "Other Protestants",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "96",
+    "desc": "Tribal religions",
+    "active": true,
+    "remarks": null
+   }
+  ]
+ },
+ "Guardian Relationship": {
+  "selection": "Single",
+  "codeFormat": "3 letters (HL7 v2 Table 0063 code)",
+  "codes": [
+   {
+    "code": "MTH",
+    "desc": "Mother",
+    "active": true,
+    "remarks": "Includes adoptive, foster and stepmother (HL7 v2 0063 has no separate codes). HL7 v2 Table 0063."
+   },
+   {
+    "code": "FTH",
+    "desc": "Father",
+    "active": true,
+    "remarks": "Includes adoptive, foster and stepfather (HL7 v2 0063 has no separate codes). HL7 v2 Table 0063."
+   },
+   {
+    "code": "PAR",
+    "desc": "Parent",
+    "active": true,
+    "remarks": "Use when the parent is not recorded as mother or father. HL7 v2 Table 0063."
+   },
+   {
+    "code": "GRP",
+    "desc": "Grandparent",
+    "active": true,
+    "remarks": "HL7 v2 Table 0063."
+   },
+   {
+    "code": "SIB",
+    "desc": "Sibling",
+    "active": true,
+    "remarks": "Use when the sibling is not recorded as brother or sister. HL7 v2 Table 0063."
+   },
+   {
+    "code": "BRO",
+    "desc": "Brother",
+    "active": true,
+    "remarks": "HL7 v2 Table 0063."
+   },
+   {
+    "code": "SIS",
+    "desc": "Sister",
+    "active": true,
+    "remarks": "HL7 v2 Table 0063."
+   },
+   {
+    "code": "EXF",
+    "desc": "Extended family",
+    "active": true,
+    "remarks": "For example aunt, uncle or cousin. HL7 v2 Table 0063."
+   },
+   {
+    "code": "SPO",
+    "desc": "Spouse",
+    "active": true,
+    "remarks": "For a married minor patient. HL7 v2 Table 0063."
+   },
+   {
+    "code": "DOM",
+    "desc": "Life partner",
+    "active": true,
+    "remarks": "For a minor patient living with a partner (see HEADSSS Relationship Status 02). HL7 v2 Table 0063."
+   },
+   {
+    "code": "GRD",
+    "desc": "Guardian",
+    "active": true,
+    "remarks": "Legal guardian who is not a family member. HL7 v2 Table 0063."
+   },
+   {
+    "code": "CGV",
+    "desc": "Care giver",
+    "active": true,
+    "remarks": "Non-family care giver (for example in a child-caring institution). HL7 v2 Table 0063."
+   },
+   {
+    "code": "OAD",
+    "desc": "Other adult",
+    "active": true,
+    "remarks": "HL7 v2 Table 0063."
+   }
+  ]
+ },
+ "Medicine Route": {
+  "selection": "Single",
+  "codeFormat": "2 to 3 letters",
+  "codes": [
+   {
+    "code": "PO",
+    "desc": "Oral",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "SL",
+    "desc": "Sublingual",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "TOP",
+    "desc": "Topical",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "INH",
+    "desc": "Inhalation",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "IV",
+    "desc": "Intravenous",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "IM",
+    "desc": "Intramuscular",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "PR",
+    "desc": "Rectal",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "OPH",
+    "desc": "Ophthalmic",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "OT",
+    "desc": "Otic",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "<< Back to Library Index",
+    "desc": null,
+    "active": false,
+    "remarks": null
+   }
+  ]
+ },
+ "Instruction Frequency": {
+  "selection": "Single",
+  "codeFormat": "2 to 4 letters",
+  "codes": [
+   {
+    "code": "OD",
+    "desc": "Once daily",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "BID",
+    "desc": "Twice daily",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "TID",
+    "desc": "Three times daily",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "QID",
+    "desc": "Four times daily",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "Q8H",
+    "desc": "Every 8 hours",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "PRN",
+    "desc": "As needed",
+    "active": true,
+    "remarks": null
+   },
+   {
+    "code": "Q4H",
+    "desc": "Every 4 hours",
+    "active": true,
+    "remarks": "Confirmed."
+   },
+   {
+    "code": "Q6H",
+    "desc": "Every 6 hours",
+    "active": true,
+    "remarks": "Confirmed."
+   },
+   {
+    "code": "Q12H",
+    "desc": "Every 12 hours",
+    "active": true,
+    "remarks": "Confirmed."
+   },
+   {
+    "code": "HS",
+    "desc": "At bedtime",
+    "active": true,
+    "remarks": "Confirmed."
+   },
+   {
+    "code": "STAT",
+    "desc": "Immediately, once",
+    "active": true,
+    "remarks": "Confirmed."
+   },
+   {
+    "code": "<< Back to Library Index",
+    "desc": null,
+    "active": false,
+    "remarks": null
+   }
+  ]
+ },
+ "PCU Verification Status": {
+  "selection": "Single",
+  "codeFormat": "Text, 6 to 10 uppercase letters",
+  "codes": [
+   {
+    "code": "VERIFIED",
+    "desc": "The patient successfully completed PhilSys and PhilHealth verification through PCU.",
+    "active": true,
+    "remarks": "API value (no separate database code). A PCU verification with result code 105 or 109 is on record."
+   },
+   {
+    "code": "UNVERIFIED",
+    "desc": "No PCU verification record or attempt was found for the patient.",
+    "active": true,
+    "remarks": "API value. No PCU attempt that returned a result code is on record. Distinct from FAILED."
+   },
+   {
+    "code": "FAILED",
+    "desc": "The patient attempted PCU verification but has not successfully completed it.",
+    "active": true,
+    "remarks": "API value. PCU attempts with a result code exist, but none returned 105 or 109. HTTP-level failures without a result code are not attempts."
+   }
+  ]
+ },
+ "Verification Code Status": {
+  "selection": "Single",
+  "codeFormat": "Text, 4 to 7 uppercase letters",
+  "codes": [
+   {
+    "code": "VALID",
+    "desc": "The submitted verification code is valid and has passed validation.",
+    "active": true,
+    "remarks": "API value (no separate database code). Returned with HTTP 200 in data.status."
+   },
+   {
+    "code": "INVALID",
+    "desc": "The submitted verification code is incorrect or does not match the expected code.",
+    "active": true,
+    "remarks": "API value. Currently returned as HTTP 422, issue code_invalid, not in data.status."
+   },
+   {
+    "code": "EXPIRED",
+    "desc": "The verification code has exceeded its validity period.",
+    "active": true,
+    "remarks": "API value, active. Reserved; not returned in this release."
+   },
+   {
+    "code": "USED",
+    "desc": "The verification code has already been used.",
+    "active": true,
+    "remarks": "API value, active. Reserved; not returned in this release (validation does not use up the code)."
+   }
+  ]
+ },
+ "Valid ID Type": {
+  "selection": "Single",
+  "codeFormat": "Up to 10 characters",
+  "codes": [
+   {
+    "code": "01",
+    "desc": "PhilSys National ID (PhilID card, ePhilID or Digital National ID)",
+    "active": true,
+    "remarks": "Issuer: Philippine Statistics Authority."
+   },
+   {
+    "code": "02",
+    "desc": "Philippine Passport or ePassport",
+    "active": true,
+    "remarks": "Issuer: Department of Foreign Affairs."
+   },
+   {
+    "code": "03",
+    "desc": "Driver's License or Student Permit (including eDL)",
+    "active": true,
+    "remarks": "Issuer: Land Transportation Office."
+   },
+   {
+    "code": "04",
+    "desc": "Unified Multi-Purpose ID (UMID)",
+    "active": true,
+    "remarks": "Issuer: SSS and GSIS; issuance discontinued, existing cards remain valid."
+   },
+   {
+    "code": "05",
+    "desc": "SSS ID",
+    "active": true,
+    "remarks": "Issuer: Social Security System; replaced by UMID, existing cards remain valid."
+   },
+   {
+    "code": "06",
+    "desc": "GSIS eCard or GSIS Digital ID",
+    "active": true,
+    "remarks": "Issuer: Government Service Insurance System."
+   },
+   {
+    "code": "07",
+    "desc": "PRC Professional Identification Card",
+    "active": true,
+    "remarks": "Issuer: Professional Regulation Commission."
+   },
+   {
+    "code": "08",
+    "desc": "Postal ID",
+    "active": true,
+    "remarks": "Issuer: Philippine Postal Corporation."
+   },
+   {
+    "code": "09",
+    "desc": "Voter's ID",
+    "active": true,
+    "remarks": "Issuer: COMELEC; issuance suspended since 2017, existing cards remain valid."
+   },
+   {
+    "code": "10",
+    "desc": "Taxpayer Identification Number (TIN) ID (including Digital TIN ID)",
+    "active": true,
+    "remarks": "Issuer: Bureau of Internal Revenue."
+   },
+   {
+    "code": "11",
+    "desc": "PhilHealth ID",
+    "active": true,
+    "remarks": "Issuer: Philippine Health Insurance Corporation."
+   },
+   {
+    "code": "12",
+    "desc": "Senior Citizen ID",
+    "active": true,
+    "remarks": "Issuer: Office of Senior Citizens Affairs."
+   },
+   {
+    "code": "13",
+    "desc": "Person with Disability (PWD) ID",
+    "active": true,
+    "remarks": "Issuer: City or municipal Social Welfare and Development Office."
+   },
+   {
+    "code": "14",
+    "desc": "OWWA E-Card",
+    "active": true,
+    "remarks": "Issuer: Overseas Workers Welfare Administration."
+   },
+   {
+    "code": "15",
+    "desc": "Seafarer's Identity Document or Seafarer's Record Book",
+    "active": true,
+    "remarks": "Issuer: MARINA."
+   },
+   {
+    "code": "16",
+    "desc": "Integrated Bar of the Philippines (IBP) ID",
+    "active": true,
+    "remarks": "Issuer: Integrated Bar of the Philippines."
+   },
+   {
+    "code": "17",
+    "desc": "Solo Parent ID",
+    "active": true,
+    "remarks": "Issuer: City or municipal Social Welfare and Development Office."
+   },
+   {
+    "code": "18",
+    "desc": "Pantawid Pamilyang Pilipino Program (4Ps) ID",
+    "active": true,
+    "remarks": "Issuer: Department of Social Welfare and Development."
+   },
+   {
+    "code": "19",
+    "desc": "PVAO Pensioner's ID",
+    "active": true,
+    "remarks": "Issuer: Philippine Veterans Affairs Office."
+   },
+   {
+    "code": "20",
+    "desc": "NBI Clearance",
+    "active": true,
+    "remarks": "Issuer: National Bureau of Investigation."
+   },
+   {
+    "code": "21",
+    "desc": "Police Clearance",
+    "active": true,
+    "remarks": "Issuer: Philippine National Police."
+   },
+   {
+    "code": "22",
+    "desc": "Certificate of Indigenous Peoples Membership (CIPM) or Tribal ID",
+    "active": true,
+    "remarks": "Issuer: National Commission on Indigenous Peoples."
+   },
+   {
+    "code": "23",
+    "desc": "City or Municipal ID",
+    "active": true,
+    "remarks": "Issuer: Local government unit; must show photograph, full name, address and date of birth."
+   },
+   {
+    "code": "24",
+    "desc": "Barangay ID",
+    "active": true,
+    "remarks": "Issuer: Barangay; must show photograph, full name, address and date of birth."
+   },
+   {
+    "code": "25",
+    "desc": "School ID",
+    "active": true,
+    "remarks": "Issuer: School; for patients who hold no other listed ID (for example minors); must show photograph and full name."
+   },
+   {
+    "code": "26",
+    "desc": "Government Employee ID",
+    "active": true,
+    "remarks": "Issuer: Government agency; must show photograph and full name."
+   }
+  ]
+ }
+}

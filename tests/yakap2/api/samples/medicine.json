@@ -1,0 +1,72 @@
+{
+  "consent": true,
+  "medicine": [
+    {
+      "case_no": "TH123456782026102300001",
+      "soap_transaction_no": "SH123456782026102300001",
+      "meds_transaction_no": "MH123456782026102300001",
+      "drug_code": "AMOXI0000000SUS1100",
+      "medicine_category": "ANTIBIOTIC",
+      "generic_code": "AMOXI",
+      "salt_code": "00000",
+      "strength_code": "00500",
+      "form_code": "CAP",
+      "unit_code": "MG",
+      "package_code": "00001",
+      "other_medicine": "",
+      "oth_med_drug_grouping": "",
+      "route": "PO",
+      "instruction_quantity": "1 capsule",
+      "instruction_strength": "500 mg",
+      "instruction_frequency": "TID",
+      "quantity": 21,
+      "prescription_date": "10/23/2026",
+      "actual_unit_price": 2.5,
+      "total_amount_price": 52.5,
+      "is_dispensed": "Y",
+      "date_dispensed": "10/23/2026",
+      "dispensing_personnel": "ANA P. CRUZ, RPh",
+      "is_applicable": "Y",
+      "medicine_ext": {
+        "instruction_duration": "7 days"
+      },
+      "advice": {
+        "special_instructions": "Take after meals."
+      }
+    },
+    {
+      "case_no": "TH123456782026102300001",
+      "soap_transaction_no": "SH123456782026102300001",
+      "meds_transaction_no": "MH123456782026102300001",
+      "drug_code": "",
+      "medicine_category": "",
+      "generic_code": "",
+      "salt_code": "",
+      "strength_code": "",
+      "form_code": "",
+      "unit_code": "",
+      "package_code": "",
+      "other_medicine": "Lagundi (Vitex negundo) 600 mg tablet",
+      "oth_med_drug_grouping": "OTHERS",
+      "route": "PO",
+      "instruction_quantity": "1 tablet",
+      "instruction_strength": "600 mg",
+      "instruction_frequency": "BID",
+      "quantity": 10,
+      "prescription_date": "10/23/2026",
+      "is_dispensed": "N",
+      "date_dispensed": "",
+      "dispensing_personnel": "",
+      "is_applicable": "Y",
+      "medicine_ext": {
+        "instruction_duration": "5 days"
+      }
+    }
+  ],
+  "physiciansignoff": {
+    "physician_name": "MARIA L. SANTOS, MD",
+    "physician_designation": "Attending Physician",
+    "physician_license_no": "0123456",
+    "physician_accre_no": "1234-5678901-2"
+  }
+}

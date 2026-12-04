@@ -1,0 +1,28 @@
+{
+  "consent": true,
+  "diagnosticresult": {
+    "case_no": "TH930058362026110300011",
+    "soap_transaction_no": "SH930058362026110700001",
+    "request_transaction_no": "DH930058362026110700001"
+  },
+  "diagresult_item": [
+    {
+      "result_transaction_no": "LH930058362026110700004",
+      "diagnostic_code": "7",
+      "test_status": "01",
+      "test_lab_loc": "01",
+      "test_exam_date": "11/07/2026",
+      "test_remarks": "Repeat test",
+      "fbs": {
+        "fbs_results_mg_dl": 128,
+        "fbs_interp": "High"
+      }
+    }
+  ],
+  "physiciansignoff": {
+    "physician_name": "MARIA L. SANTOS, MD",
+    "physician_designation": "Attending Physician",
+    "physician_license_no": "0123456",
+    "physician_accre_no": "1234-5678901-2"
+  }
+}

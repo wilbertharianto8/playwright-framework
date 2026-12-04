@@ -1,0 +1,208 @@
+{
+  "consent": true,
+  "soap": {
+    "case_no": "TH930058362026110300011",
+    "soap_transaction_no": "SH930058362026110700001",
+    "patient_type": "MM",
+    "patient_pin": "040252653734",
+    "created_by": "emr.user01",
+    "patient_age": "35 YR(S), 2 MO(S), 19 DAY(S)",
+    "consultation_setting": "Y",
+    "method_of_service_delivery": "F",
+    "patient_verification_mode": "PCU",
+    "pcu_transaction_code": "H012610010000007",
+    "one_time_pin": "",
+    "valid_id_type": "",
+    "valid_id_image": "",
+    "co_payment_flag": "Y",
+    "co_payment_date_payment": "11/07/2026",
+    "co_payment": 300,
+    "co_payment_balance": 600,
+    "consultation_date": "11/07/2026",
+    "consultation_time": "09:30"
+  },
+  "subjective": {
+    "consult_reason": "01",
+    "consult_reason_details": "Cough and colds for 3 days",
+    "illness_history": "Cough and colds for 3 days, no fever."
+  },
+  "medhist": [
+    {
+      "mdisease_code": "001",
+      "mhspecific": {
+        "is_on_dialysis": "Y",
+        "dialysis_type": "Hemodialysis",
+        "dialysis_year_started": "2024",
+        "specific_desc": "Diagnosed 2019, maintained on medication"
+      }
+    }
+  ],
+  "hosphist": [
+    {
+      "previous_hospitalization": "Dengue fever, admitted 4 days",
+      "date_previous_hospitalization": "03/15/2018"
+    }
+  ],
+  "surghist": [
+    {
+      "surg_desc": "Appendectomy",
+      "surg_date": "06/10/2015"
+    }
+  ],
+  "accidenthist": [
+    {
+      "previous_accident_injury": "Fractured left wrist (fall)",
+      "date_previous_accident_injury": "01/20/2012"
+    }
+  ],
+  "allergy": {
+    "food_allergy": "Y - Shrimp",
+    "medication_allergy": "N",
+    "allergy_others": "Dust mites"
+  },
+  "currentmed": {
+    "current_medications": "Y",
+    "current_medication_pndf": "Amlodipine",
+    "current_medication_non_pndf": ""
+  },
+  "immunizationhist": [
+    {
+      "immunization_code": "02"
+    }
+  ],
+  "famhist": [
+    {
+      "mdisease_code": "001"
+    }
+  ],
+  "fhspecific": [
+    {
+      "mdisease_code": "001",
+      "specific_desc": "Diagnosed 2019, maintained on medication"
+    }
+  ],
+  "sochist": {
+    "is_smoker": "Y",
+    "secondhand_smoke_exposure": "P",
+    "cigarette_sticks_per_day": 10,
+    "smoking_years": 5,
+    "no_cigpk": 2.5,
+    "vape_current_user": "N",
+    "vape_former_user": "N",
+    "is_adrinker": "Y",
+    "alcohol_drinker_subtype": "O",
+    "alcohol_types": "1,2",
+    "alcohol_intake_years": 3,
+    "no_glasses": 2,
+    "alcohol_frequency_per_week": 1,
+    "ill_drug_user": "N",
+    "substance_former_user_spec": "",
+    "substance_current_user_spec": "",
+    "substance_abuse_family_member": "",
+    "dietary_intake_type": "W",
+    "breastfeeding_status": "",
+    "physical_activity_status": "Y",
+    "fluoride_toothpaste_use": "Y",
+    "dental_checkup_status": "U",
+    "dental_checkup_year": "2025",
+    "neighborhood_communicable_disease": "None",
+    "mental_health_event_code": "02",
+    "other_mental_health_event": ""
+  },
+  "sexhist": {
+    "sexual_hist_consent_status": "01",
+    "have_you_ever_had_sex": "Y",
+    "age_at_first_sexual_contact": 19,
+    "sexually_active": "Y",
+    "male_partner_sexual_activity": "Y",
+    "male_partner_recent_anal_neovag": "09/2026",
+    "male_partner_recent_condomless": "09/2026",
+    "female_partner_sexual_activity": "Y",
+    "female_partner_recent_anal_neovag": "09/2026",
+    "female_partner_recent_condomless": "09/2026",
+    "sexual_risk_behaviors": "01,02",
+    "sexual_risk_recent_risk_date": "09/2026",
+    "sexual_risk_other_concerns_spec": "",
+    "sti_hist": "N",
+    "sti_spec": ""
+  },
+  "ros": {
+    "general_ros_id": "01,02",
+    "skin_ros_id": "01,02",
+    "heent_ros_id": "01,02",
+    "cardiorespiratory_ros_id": "01,02",
+    "gastrointestinal_ros_id": "01,02",
+    "genitourinary_ros_id": "01,02",
+    "musculoskeletal_ros_id": "01,02",
+    "neuro_ros_id": "01,02",
+    "psych_neurodev_ros_id": "01,02",
+    "ros_other_spec": ""
+  },
+  "pegensurvey": {
+    "gen_survey_id": "1",
+    "gen_survey_rem": ""
+  },
+  "pepert": {
+    "systolic": 120,
+    "diastolic": 80,
+    "heart_rate": 78,
+    "respiratory_rate": 18,
+    "temperature": 36.6,
+    "weight": 60.5,
+    "height": 160,
+    "bmi": 23.63,
+    "waist_circ": 78,
+    "mid_upper_arm_circ": 27,
+    "sam_form": "Y",
+    "vision_chart_type": "01",
+    "vision_right_eye": "20/20",
+    "vision_left_eye": "20/20",
+    "vision_both_eyes": "20/20",
+    "vision_right_eye_corrected": "",
+    "vision_left_eye_corrected": "",
+    "vision_both_eyes_corrected": ""
+  },
+  "pemisc": {
+    "heent": "11,12",
+    "chest_breast_lungs": "3,4",
+    "cbe": "11,12",
+    "heart": "3,4",
+    "abdomen": "7,8",
+    "skin_extremities": "1,2",
+    "genitourinary": "1,2",
+    "digital_rectal_exam": "1",
+    "neuro_exam": "6,7"
+  },
+  "physiciansignoff": {
+    "physician_name": "MARIA L. SANTOS, MD",
+    "physician_designation": "Attending Physician",
+    "physician_license_no": "0123456",
+    "physician_accre_no": "1234-5678901-2"
+  },
+  "diagnosis": {
+    "primary_diagnosis": "Acute upper respiratory infection",
+    "primary_diagnosis_icd_code": "J06.9",
+    "other_diagnosis": "Essential hypertension",
+    "other_diagnosis_icd_code": "I10",
+    "specific_diagnosis": "01,02"
+  },
+  "management": {
+    "counseling_health_education": "5,6",
+    "routine_vaccine_name": "",
+    "routine_vaccine_date": "",
+    "adults_routine_screening": "1,2",
+    "pediatric_routine_screening": "0",
+    "prenatal_screening_services": "0",
+    "cancer_screening_flag": "Y",
+    "cancer_screening_selected": "1,2",
+    "diagnostic_services_flag": "Y",
+    "medication_prescription_flag": "Y",
+    "referral_flag": "Y",
+    "other_medical_advice_spec": "Increase fluid intake",
+    "follow_up_flag": "Y",
+    "follow_up_on": "11/21/2026",
+    "follow_up_reason": "Blood pressure check",
+    "follow_up_vaccine_name": "",
+    "follow_up_next_vaccine_date": ""
+  }
+}

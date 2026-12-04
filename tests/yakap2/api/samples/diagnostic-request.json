@@ -1,0 +1,32 @@
+{
+  "consent": true,
+  "diagrequest": [
+    {
+      "case_no": "TH930058362026110300011",
+      "soap_transaction_no": "SH930058362026110700001",
+      "request_transaction_no": "DH930058362026110700001",
+      "diagnostic_code": "1",
+      "doctor_recommendation": "Y",
+      "client_consent": "Y",
+      "not_listed_specify": ""
+    },
+    {
+      "case_no": "TH930058362026110300011",
+      "soap_transaction_no": "SH930058362026110700001",
+      "request_transaction_no": "DH930058362026110700001",
+      "diagnostic_code": "7",
+      "doctor_recommendation": "Y",
+      "client_consent": "Y",
+      "not_listed_specify": ""
+    },
+    {
+      "case_no": "TH930058362026110300011",
+      "soap_transaction_no": "SH930058362026110700001",
+      "request_transaction_no": "DH930058362026110700001",
+      "diagnostic_code": "4",
+      "doctor_recommendation": "Y",
+      "client_consent": "Y",
+      "not_listed_specify": ""
+    }
+  ]
+}

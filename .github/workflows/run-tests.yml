@@ -47,6 +47,15 @@ jobs:
       BASE_URL: ${{ inputs.base_url || vars.BASE_URL || 'https://www.saucedemo.com' }}
       APP_USERNAME: ${{ secrets.APP_USERNAME }}
       APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+      # YAKAP 2.0 (RING Embrace) tests skip when these secrets are not set
+      EMBRACE_USERNAME: ${{ secrets.EMBRACE_USERNAME }}
+      EMBRACE_PASSWORD: ${{ secrets.EMBRACE_PASSWORD }}
+      PCAPI_BASE_URL: ${{ secrets.PCAPI_BASE_URL }}
+      PCAPI_SOFTWARE_CERT_ID: ${{ secrets.PCAPI_SOFTWARE_CERT_ID }}
+      PCAPI_ACCRE_NO: ${{ secrets.PCAPI_ACCRE_NO }}
+      PCAPI_SECRET_KEY: ${{ secrets.PCAPI_SECRET_KEY }}
+      PCAPI_CIPHER_KEY: ${{ secrets.PCAPI_CIPHER_KEY }}
+      PCAPI_TEST_PIN: ${{ secrets.PCAPI_TEST_PIN }}
       SUITE: ${{ inputs.suite || 'smoke' }}
       BROWSER: ${{ inputs.browser || 'chromium' }}
       HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
