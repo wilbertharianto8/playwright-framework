@@ -23,6 +23,8 @@ export interface FpeControl extends FieldSpec {
   generated?: boolean;
   /** UI option list differs from the library on purpose (for example a fixed subset); compare to this. */
   expectOptions?: string[];
+  /** Not shown for the default test patient (female adult member); recorded as not applicable with this reason. */
+  notApplicable?: string;
 }
 
 const A = 'Annex A - FPE' as const;
@@ -47,6 +49,7 @@ export const FPE_CONTROLS: FpeControl[] = [
   c('coPaymentAmount', P, 'number', 'profile.co_payment', { showWhen: COPAY }),
   c('coPaymentBalance', P, 'number', 'profile.co_payment_balance', { showWhen: COPAY }),
   // 1. Patient Profile - carried over from Registration (read-only, required ones prefilled)
+  c('facilityName', P, 'readonly', 'enlistment.accre_no'),
   c('caseNumber', P, 'readonly', 'enlistment.case_no'),
   c('enlistTransactionNo', P, 'readonly', 'enlistment.enlist_transaction_no'),
   c('profileTransactionNo', P, 'readonly', 'profile.profile_transaction_no', { generated: true }),
@@ -71,6 +74,23 @@ export const FPE_CONTROLS: FpeControl[] = [
   c('currentBarangay', P, 'readonly', 'enlistment.current_address_barangay_code'),
   c('mobileNumber', P, 'readonly', 'enlistment.patient_mobile_no'),
   c('emailAddress', P, 'readonly', 'enlistment.email_address'),
+  c('alternateMobileNumber', P, 'readonly', 'enlistment.patient_alt_mobile_no'),
+  c('landlineNumber', P, 'readonly', 'enlistment.patient_landline_no'),
+  c('permanentOtherDetails', P, 'readonly', 'enlistment.permanent_address_other_details'),
+  c('currentOtherDetails', P, 'readonly', 'enlistment.current_address_other_details'),
+  c('occupation', P, 'readonly', 'enlistment.occupation'),
+  c('pwdIdNo', P, 'readonly', 'enlistment.pwd_id_no'),
+  c('pcuTransactionCode', P, 'readonly', 'profile.pcu_transaction_code'),
+  c('oneTimePin', P, 'readonly', 'profile.one_time_pin'),
+  c('validIdType', P, 'readonly', 'profile.valid_id_type'),
+  // Guardian: carried over, required only for a dependent (DD); the default patient is a member (MM).
+  c('guardianName', P, 'readonly', 'guardian.guardian_name'),
+  c('guardianAge', P, 'readonly', 'guardian.guardian_age'),
+  c('guardianSex', P, 'readonly', 'guardian.guardian_sex'),
+  c('guardianBirthday', P, 'readonly', 'guardian.guardian_birthday'),
+  c('guardianContact', P, 'readonly', 'guardian.guardian_contact_no'),
+  c('guardianRelationship', P, 'readonly', 'guardian.guardian_relationship'),
+  c('guardianPin', P, 'readonly', 'guardian.guardian_pin'),
 
   // 2. Medical & Surgical History
   c('othersSpecify', M, 'textarea', 'medhist[].mhspecific.specific_desc', { showWhen: { ui: 'medhist', kind: 'checkbox', option: /^Others$/ } }),
@@ -131,8 +151,11 @@ export const FPE_CONTROLS: FpeControl[] = [
   c('menarcheFlag', O, 'select', 'gynehist.menarche_flag', { showWhen: MENSES }),
   c('menarche', O, 'number', 'gynehist.menarche_period', { showWhen: MENSES }),
   c('lastMensPeriodFlag', O, 'select', 'gynehist.last_mens_period_flag', { showWhen: MENSES }),
+  c('lastMenstrualPeriod', O, 'date', 'gynehist.last_mens_period', { showWhen: [MENSES, { ui: 'lastMensPeriodFlag', kind: 'select', option: /^Yes/ }] }),
+  c('menopause', O, 'radio', 'gynehist.is_menopause', { showWhen: MENSES }),
   c('contraceptiveUseStatus', O, 'select', 'gynehist.contraceptive_use_status', { showWhen: MENSES }),
   c('birthControlMethod', O, 'select', 'gynehist.birth_ctrl_method', { showWhen: MENSES }),
+  c('contraceptiveMethodDesired', O, 'select', 'gynehist.contraceptive_method_desired', { showWhen: [MENSES, { ui: 'contraceptiveUseStatus', kind: 'select', option: /wants to start/ }] }),
   c('menopauseAge', O, 'number', 'gynehist.menopause_age', { showWhen: [MENSES, { ui: 'menopause', kind: 'radio', option: /^Yes$/ }] }),
   c('gynecologicalDiseaseFlag', O, 'select', 'gynehist.gynecological_disease_flag'),
   c('gynecologicalDisease', O, 'textarea', 'gynehist.gynecological_disease', { showWhen: { ui: 'gynecologicalDiseaseFlag', kind: 'select', option: /^Yes$/ } }),
@@ -140,6 +163,9 @@ export const FPE_CONTROLS: FpeControl[] = [
   c('gynStiDisease', O, 'textarea', 'gynehist.gyn_sexually_transmitted_disease', { showWhen: { ui: 'gynStiFlag', kind: 'select', option: /^Yes$/ } }),
   c('currentlyPregnant', O, 'select', 'preghist.is_currently_pregnant'),
   c('prenatalCheckupCount', O, 'select', 'preghist.prenatal_checkup_count', { showWhen: { ui: 'currentlyPregnant', kind: 'select', option: /^Yes$/ } }),
+  // System-computed from LMP when currently pregnant: shown read-only.
+  c('ageOfGestation', O, 'readonly', 'preghist.age_of_gestation', { showWhen: { ui: 'currentlyPregnant', kind: 'select', option: /^Yes$/ } }),
+  c('expectedDeliveryDate', O, 'readonly', 'preghist.expected_date_of_delivery', { showWhen: { ui: 'currentlyPregnant', kind: 'select', option: /^Yes$/ } }),
   c('everBeenPregnant', O, 'select', 'preghist.is_applicable'),
   c('gravidity', O, 'number', 'preghist.preg_cnt', { showWhen: PREG }),
   c('parity', O, 'number', 'preghist.delivery_cnt', { showWhen: PREG }),
@@ -161,6 +187,13 @@ export const FPE_CONTROLS: FpeControl[] = [
   c('weightKg', V, 'number', 'pepert.weight', { sample: '60' }),
   c('temperature', V, 'number', 'pepert.temperature', { sample: '36.5' }),
   c('bmi', V, 'readonly', 'pepert.bmi'),
+  // Age-limited measurements (dictionary constraint): not shown for the adult test patient.
+  c('waist', V, 'number', 'pepert.waist', { notApplicable: 'only for patients aged 3 to 18 years' }),
+  c('hip', V, 'number', 'pepert.hip', { notApplicable: 'only for patients aged 3 to 18 years' }),
+  c('midUpperArmCirc', V, 'number', 'pepert.mid_upper_arm_circ', { notApplicable: 'only for patients aged 6 months to 5 years' }),
+  c('skinfoldThickness', V, 'number', 'pepert.skinfold_thickness', { notApplicable: 'only for patients aged 6 months to 5 years' }),
+  c('length', V, 'number', 'pepert.length', { notApplicable: 'only for patients aged 0 to 24 months' }),
+  c('headCirc', V, 'number', 'pepert.head_circ', { notApplicable: 'only for patients aged 0 to 24 months' }),
 ];
 
 /** Disease checkbox lists (Past and Family Medical History) follow the Medical Disease library. */

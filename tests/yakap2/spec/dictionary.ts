@@ -23,7 +23,9 @@ export type Annex =
   | 'Annex A - FPE' | 'Annex B - Consultation' | 'Annex C - Diagnostic Request'
   | 'Annex D - Diagnostic Results' | 'Annex E - Medicine' | 'Annex F - Referral Request';
 
-const DD = dictionary as unknown as Record<Annex, DdField[]>;
+/** Rows whose JSON PATH carries a note ("sexhist.sti_hist (sent once; ...)") repeat another row and are dropped. */
+const DD = Object.fromEntries(Object.entries(dictionary as unknown as Record<Annex, DdField[]>)
+  .map(([k, rows]) => [k, rows.filter((r) => !/\s/.test(r.jsonPath))])) as Record<Annex, DdField[]>;
 const LIB = library as unknown as Record<string, Library>;
 
 export function ddRows(annex: Annex): DdField[] {

@@ -1,9 +1,10 @@
 import { PCAPI } from './pcapi-client';
-import type { DdField } from '../spec/dictionary';
+import { ddRows, type DdField } from '../spec/dictionary';
+import { completeSample } from './complete-sample';
 import fpeSample from './samples/fpe.json';
 
-/** Postman FPE sample: a complete valid request body (Guide 4.6.1). */
-export const sample = fpeSample;
+/** Postman FPE sample (Guide 4.6.1) plus every dictionary group it leaves out. */
+export const sample = completeSample(fpeSample, ddRows('Annex A - FPE'));
 
 const mmddyyyy = (d: Date) => `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}/${d.getFullYear()}`;
 const stamp = (d = new Date()) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;

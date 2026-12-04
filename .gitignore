@@ -7,3 +7,4 @@ blob-report/
 .dev.vars
 .wrangler/
 runner-page/.playwright-cli/
+.playwright-cli/

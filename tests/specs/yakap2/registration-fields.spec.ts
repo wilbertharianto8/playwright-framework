@@ -22,7 +22,7 @@ test.use({ baseURL: YAKAP2_BASE_URL });
 const MEMBER_PIN = process.env.YAKAP2_MEMBER_PIN || '190271066485';   // MM, adult
 const DEPENDENT_PIN = process.env.YAKAP2_DEPENDENT_PIN || '012523492096'; // DD, born 11/01/2013
 
-test.describe('YAKAP 2.0 - Registration fields', { tag: ['@yakap2', '@yakap2-ui', '@yakap2-registration'] }, () => {
+test.describe('YAKAP 2.0 - Registration fields', { tag: ['@yakap2', '@yakap2-ui', '@yakap2-registration', '@regression'] }, () => {
   test.skip(!HAS_CREDENTIALS, 'Set EMBRACE_USERNAME / EMBRACE_PASSWORD in shared/env/staging.env');
   test.skip(({ isMobile }) => isMobile, 'Desktop only');
   test.describe.configure({ mode: 'parallel', retries: 0 });

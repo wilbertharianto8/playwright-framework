@@ -2,6 +2,7 @@ import { test, expect, blockWrites } from '../../yakap2/fixtures';
 import { HealthScreeningPage } from '../../yakap2/pages/HealthScreeningPage';
 import { FPE_CONTROLS, MEDICAL_DISEASES, type FpeControl, type Step, type Trigger } from '../../yakap2/spec/fpe.fields';
 import { INVALID, SAMPLE, repeat } from '../../yakap2/spec/field-spec';
+import { ddRow } from '../../yakap2/spec/dictionary';
 import { HAS_CREDENTIALS, YAKAP2_BASE_URL } from '../../yakap2/env';
 import { attachFinalAssertion } from '../../yakap2/support/highlight';
 
@@ -28,21 +29,16 @@ const STEPS: Step[] = ['Patient Profile', 'Medical & Surgical History', 'Family 
 /**
  * Sub-checks parked under the two-strike rule (CLAUDE.md). They are reported as skipped steps, not deleted.
  */
-const SKIPPED: Record<string, string> = {
-  // SKIPPED after 2 failed runs: the disease name is not inside mat-checkbox; reading an ancestor returned "" (run 1)
-  // or several names merged (run 2). Next: read the label via the checkbox input's aria-labelledby / label[for].
-  'MED-01': 'SKIPPED after 2 failed runs: disease checkbox label text could not be read reliably',
-  'FAM-01': 'SKIPPED after 2 failed runs: disease checkbox label text could not be read reliably',
-  // SKIPPED after 2 failed runs: "Others, please specify" stayed locked: run 1 had no trigger, run 2 ticked the checkbox
-  // found by the (unreliable) label reader. Next: tick the "Others" box by its own input id once labels are fixed.
-  othersSpecify: 'SKIPPED after 2 failed runs: could not unlock "Others, please specify" (depends on checkbox labels)',
-};
+const SKIPPED: Record<string, string> = {};
+
+/** Carried-over values the form shows as text (no form control): label on screen -> dictionary path. */
+const DISPLAY: [string, string][] = [['Patient Type', 'enlistment.patient_type'], ['Gender', 'enlistment.gender'], ['Religion', 'enlistment.religion'], ['Civil Status', 'enlistment.civil_status'], ['Age', 'profile.patient_age']];
 
 const norm = (s: string) => s.replace(/\s*\(see library reference[^)]*\)/i, '').replace(/\s+/g, ' ').trim().toLowerCase();
 const dupes = (a: string[]) => a.filter((x, i) => a.indexOf(x) !== i);
 const triggers = (t?: Trigger | Trigger[]) => (t ? (Array.isArray(t) ? t : [t]) : []);
 
-test.describe('YAKAP 2.0 - Health Screening (FPE) fields', { tag: ['@yakap2', '@yakap2-ui', '@yakap2-fpe'] }, () => {
+test.describe('YAKAP 2.0 - Health Screening (FPE) fields', { tag: ['@yakap2', '@yakap2-ui', '@yakap2-fpe', '@regression'] }, () => {
   test.skip(!HAS_CREDENTIALS, 'Set EMBRACE_USERNAME / EMBRACE_PASSWORD in shared/env/staging.env');
   test.skip(({ isMobile }) => isMobile, 'Desktop only');
   test.describe.configure({ mode: 'parallel', retries: 0 });
@@ -63,16 +59,26 @@ test.describe('YAKAP 2.0 - Health Screening (FPE) fields', { tag: ['@yakap2', '@
       await fpe.step(step);
 
       // Conditional fields are locked or hidden until their trigger is chosen.
+      for (const f of controls.filter((c) => c.notApplicable)) {
+        await test.step(`TC-YK2-FPE-${f.ui} ${f.label}: not applicable to an adult patient (${f.notApplicable})`, async () => {
+          test.info().annotations.push({ type: 'not applicable', description: `TC-YK2-FPE-${f.ui}: ${f.notApplicable}` });
+        });
+      }
       for (const f of controls.filter((c) => c.showWhen && !SKIPPED[c.ui])) {
         await test.step(`TC-YK2-FPE-COND-${f.ui} locked until ${triggers(f.showWhen).map((t) => t.ui).join(' + ')}`, async () => {
           expect.soft(await fpe.isAvailable(f.ui), `${f.label} must not be available before ${triggers(f.showWhen).map((t) => t.ui).join(' + ')} is chosen`).toBe(false);
         });
       }
 
-      for (const f of controls) {
+      for (const f of controls.filter((c) => !c.notApplicable)) {
         if (SKIPPED[f.ui]) { await test.step(`TC-YK2-FPE-${f.ui} ${f.label}: ${SKIPPED[f.ui]}`, async () => test.info().annotations.push({ type: 'fixme', description: `TC-YK2-FPE-${f.ui}: ${SKIPPED[f.ui]}` })); continue; }
         await test.step(`TC-YK2-FPE-${f.ui} ${f.label} (${describe(f)})`, async () => {
-          if (f.showWhen) await fpe.trigger(f.showWhen);
+          if (f.showWhen) {
+            try { await fpe.trigger(f.showWhen); } catch (e) {
+              expect.soft(false, `${f.label}: trigger ${triggers(f.showWhen).map((t) => `${t.ui}=${t.option}`).join(' + ')} is not available on screen`).toBe(true);
+              return;
+            }
+          }
           await checkControl(f);
         });
       }
@@ -87,6 +93,16 @@ test.describe('YAKAP 2.0 - Health Screening (FPE) fields', { tag: ['@yakap2', '@
           expect.soft(MEDICAL_DISEASES.filter((d) => !shown.includes(norm(d))), 'library diseases missing on screen').toEqual([]);
           expect.soft(labels.filter((l) => !MEDICAL_DISEASES.map(norm).includes(norm(l))), 'diseases on screen not in the library').toEqual([]);
         });
+      }
+
+      if (step === 'Patient Profile') {
+        for (const [label, path] of DISPLAY) {
+          await test.step(`TC-YK2-FPE-${path} ${label} is shown on Patient Profile`, async () => {
+            const v = await fpe.displayValue(label);
+            expect.soft(v, `${label} (${path}) is on Patient Profile`).not.toBeNull();
+            if (v !== null && ddRow('Annex A - FPE', path).required === 'Yes') expect.soft(v, `${label} is required and must be prefilled`).not.toBe('');
+          });
+        }
       }
 
       if (step === 'Vital Signs & Measurements') {
@@ -104,7 +120,7 @@ test.describe('YAKAP 2.0 - Health Screening (FPE) fields', { tag: ['@yakap2', '@
     });
   });
 
-  test('TC-YK2-FPE-SRCH-01 search needs a PIN, case or transaction number', { tag: '@TC-YK2-FPE-SRCH-01' }, async () => {
+  test('TC-YK2-FPE-SRCH-01 search needs a PIN, case or transaction number', { tag: ['@TC-YK2-FPE-SRCH-01', '@smoke'] }, async () => {
     await fpe.gotoSearch();
     await fpe.searchBox.fill('');
     await fpe.searchBox.blur();

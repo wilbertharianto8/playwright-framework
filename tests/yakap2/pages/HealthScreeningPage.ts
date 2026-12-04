@@ -73,15 +73,28 @@ export class HealthScreeningPage extends RegistrationPage {
     await this.page.waitForTimeout(500);
   }
 
-  /** Labels of the disease checkboxes on the current step (the "None" box included). */
+  /** Labels of the disease checkboxes on the current step (the "None" box included): each mat-checkbox sits in a <label> card. */
   async checkboxLabels() {
     return this.page.locator('mat-checkbox:visible').evaluateAll((els) =>
       els.map((e) => {
-        // The disease name is next to the checkbox, not inside it: take the nearest ancestor that has text.
-        let n: Element | null = e;
-        for (let k = 0; k < 4 && n && !(n as HTMLElement).innerText?.trim(); k++) n = n.parentElement;
-        return ((n as HTMLElement)?.innerText ?? '').replace(/\s+/g, ' ').trim();
+        const card = e.closest('label')?.cloneNode(true) as HTMLElement | undefined;
+        card?.querySelectorAll('mat-icon').forEach((i) => i.remove()); // icon ligature text ("masks", "biotech")
+        return (card?.textContent ?? '').replace(/\s+/g, ' ').trim();
       }));
+  }
+
+  /** Value of a read-only input that has a label but no form control (patient's own field, not the guardian's). null when not on the step. */
+  async displayValue(label: string) {
+    return this.page.locator('mat-label:visible').evaluateAll((els, label) => {
+      for (const l of els) {
+        if (l.textContent?.trim() !== label) continue;
+        const id = l.closest('label')?.getAttribute('for');
+        const input = id ? (document.getElementById(id) as HTMLInputElement | null) : null;
+        if (!input || /^guardian/.test(input.getAttribute('formcontrolname') ?? '')) continue;
+        return input.value.trim();
+      }
+      return null;
+    }, label);
   }
 
   async checkbox(label: string | RegExp) {
