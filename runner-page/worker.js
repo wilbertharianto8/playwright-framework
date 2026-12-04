@@ -1,5 +1,5 @@
 // Cloudflare Worker: a no-login "Run tests" page that triggers the GitHub Actions workflow.
-const SUITES = ['smoke', 'regression', 'all'];
+const SUITES = ['all'];
 const BROWSERS = ['chromium', 'firefox', 'webkit', 'all browsers'];
 
 export default {
@@ -43,7 +43,7 @@ function gh(env, path, init = {}) {
 async function run(req, env) {
   if (!authorized(req, env)) return json({ error: 'Wrong passcode.' }, 401);
   const body = await req.json().catch(() => ({}));
-  const suite = SUITES.includes(body.suite) ? body.suite : 'smoke';
+  const suite = 'all';
   const browser = BROWSERS.includes(body.browser) ? body.browser : 'chromium';
   const r = await gh(env, `/actions/workflows/${env.WORKFLOW_FILE}/dispatches`, {
     method: 'POST',
@@ -94,16 +94,13 @@ a.report{display:block;text-align:center;padding:12px;border:1px solid var(--acc
 ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}li:first-child{border-top:0}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.muted{color:var(--muted);font-size:14px}
 </style></head><body><main>
-<h1>Automated Tests</h1><p class="sub">Choose what to test, press the button, and check back in a few minutes.</p>
+<h1>Automated Tests</h1><p class="sub">Press the button to run all tests, then check the report in a few minutes.</p>
 <div class="card" id="login" hidden>
   <label for="pc">Passcode</label><input id="pc" type="password" autocomplete="current-password">
   <button id="save">Continue</button><div class="msg bad" id="loginMsg"></div>
 </div>
 <div id="app" hidden>
 <div class="card">
-  <label for="suite">Which tests?</label>
-  <select id="suite">${opt(SUITES)}</select>
-  <div class="muted">smoke = quick check (about 2 min) · regression = full check · all = everything</div>
   <label for="browser">Which browser?</label>
   <select id="browser">${opt(BROWSERS)}</select>
   <button id="run">▶ Run tests</button><div class="msg" id="msg"></div>
@@ -122,7 +119,7 @@ async function load(){
 $('save').onclick=async()=>{pass=$('pc').value;try{localStorage.setItem('pc',pass)}catch(e){}
   const r=await api('/api/status');if(r.status===401){$('loginMsg').textContent='Wrong passcode.';return}load()};
 $('run').onclick=async()=>{const b=$('run');b.disabled=true;$('msg').textContent='Starting…';$('msg').className='msg';
-  const r=await api('/api/run',{method:'POST',body:JSON.stringify({suite:$('suite').value,browser:$('browser').value})});
+  const r=await api('/api/run',{method:'POST',body:JSON.stringify({suite:'all',browser:$('browser').value})});
   const d=await r.json().catch(()=>({}));
   if(r.ok){$('msg').textContent='✅ Started! Open the test report in a few minutes to see the results.';$('msg').className='msg ok'}
   else{$('msg').textContent=d.error||'Could not start.';$('msg').className='msg bad'}
