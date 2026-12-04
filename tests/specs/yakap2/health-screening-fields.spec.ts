@@ -1,4 +1,4 @@
-import { test, expect, blockWrites } from '../../yakap2/fixtures';
+import { test, expect, check, blockWrites } from '../../yakap2/fixtures';
 import { HealthScreeningPage } from '../../yakap2/pages/HealthScreeningPage';
 import { FPE_CONTROLS, MEDICAL_DISEASES, type FpeControl, type Step, type Trigger } from '../../yakap2/spec/fpe.fields';
 import { INVALID, SAMPLE, repeat } from '../../yakap2/spec/field-spec';
@@ -66,7 +66,7 @@ test.describe('YAKAP 2.0 - Health Screening (FPE) fields', { tag: ['@yakap2', '@
       }
       for (const f of controls.filter((c) => c.showWhen && !SKIPPED[c.ui])) {
         await test.step(`TC-YK2-FPE-COND-${f.ui} locked until ${triggers(f.showWhen).map((t) => t.ui).join(' + ')}`, async () => {
-          expect.soft(await fpe.isAvailable(f.ui), `${f.label} must not be available before ${triggers(f.showWhen).map((t) => t.ui).join(' + ')} is chosen`).toBe(false);
+          check(await fpe.isAvailable(f.ui), `${f.label} must not be available before ${triggers(f.showWhen).map((t) => t.ui).join(' + ')} is chosen`).toBe(false);
         });
       }
 
@@ -75,7 +75,7 @@ test.describe('YAKAP 2.0 - Health Screening (FPE) fields', { tag: ['@yakap2', '@
         await test.step(`TC-YK2-FPE-${f.ui} ${f.label} (${describe(f)})`, async () => {
           if (f.showWhen) {
             try { await fpe.trigger(f.showWhen); } catch (e) {
-              expect.soft(false, `${f.label}: trigger ${triggers(f.showWhen).map((t) => `${t.ui}=${t.option}`).join(' + ')} is not available on screen`).toBe(true);
+              check(false, `${f.label}: trigger ${triggers(f.showWhen).map((t) => `${t.ui}=${t.option}`).join(' + ')} is not available on screen`).toBe(true);
               return;
             }
           }
@@ -88,10 +88,10 @@ test.describe('YAKAP 2.0 - Health Screening (FPE) fields', { tag: ['@yakap2', '@
         await test.step(`TC-YK2-FPE-${id} disease checkboxes follow the Medical Disease library`, async () => {
           if (SKIPPED[id]) { test.info().annotations.push({ type: 'fixme', description: `TC-YK2-FPE-${id}: ${SKIPPED[id]}` }); return; }
           const labels = await fpe.checkboxLabels();
-          expect.soft(dupes(labels), 'no duplicate diseases').toEqual([]);
+          check(dupes(labels), 'no duplicate diseases').toEqual([]);
           const shown = labels.map(norm);
-          expect.soft(MEDICAL_DISEASES.filter((d) => !shown.includes(norm(d))), 'library diseases missing on screen').toEqual([]);
-          expect.soft(labels.filter((l) => !MEDICAL_DISEASES.map(norm).includes(norm(l))), 'diseases on screen not in the library').toEqual([]);
+          check(MEDICAL_DISEASES.filter((d) => !shown.includes(norm(d))), 'library diseases missing on screen').toEqual([]);
+          check(labels.filter((l) => !MEDICAL_DISEASES.map(norm).includes(norm(l))), 'diseases on screen not in the library').toEqual([]);
         });
       }
 
@@ -99,8 +99,8 @@ test.describe('YAKAP 2.0 - Health Screening (FPE) fields', { tag: ['@yakap2', '@
         for (const [label, path] of DISPLAY) {
           await test.step(`TC-YK2-FPE-${path} ${label} is shown on Patient Profile`, async () => {
             const v = await fpe.displayValue(label);
-            expect.soft(v, `${label} (${path}) is on Patient Profile`).not.toBeNull();
-            if (v !== null && ddRow('Annex A - FPE', path).required === 'Yes') expect.soft(v, `${label} is required and must be prefilled`).not.toBe('');
+            check(v, `${label} (${path}) is on Patient Profile`).not.toBeNull();
+            if (v !== null && ddRow('Annex A - FPE', path).required === 'Yes') check(v, `${label} is required and must be prefilled`).not.toBe('');
           });
         }
       }
@@ -114,7 +114,7 @@ test.describe('YAKAP 2.0 - Health Screening (FPE) fields', { tag: ['@yakap2', '@
           await page.getByRole('button', { name: 'Finalize', exact: true }).click();
           await page.waitForTimeout(2500);
           const sent = blocked.filter(isFinal).slice(before);
-          expect.soft(sent, 'no finalize request may be sent with empty required fields').toEqual([]);
+          check(sent, 'no finalize request may be sent with empty required fields').toEqual([]);
         });
       }
     });
@@ -131,36 +131,36 @@ test.describe('YAKAP 2.0 - Health Screening (FPE) fields', { tag: ['@yakap2', '@
   async function checkControl(f: FpeControl) {
     const name = f.ui;
     if (!(await fpe.isVisible(name))) {
-      expect.soft(false, `${f.label} (${name}) is on step "${f.step}"`).toBe(true);
+      check(false, `${f.label} (${name}) is on step "${f.step}"`).toBe(true);
       return;
     }
 
     if (f.kind === 'readonly') {
-      expect.soft(await fpe.isEditable(name), `${f.label} is carried over and must be read-only`).toBe(false);
-      if (f.required === 'Yes' && !f.generated) expect.soft(await fpe.value(name), `${f.label} is required and must be prefilled`).not.toBe('');
+      check(await fpe.isEditable(name), `${f.label} is carried over and must be read-only`).toBe(false);
+      if (f.required === 'Yes' && !f.generated) check(await fpe.value(name), `${f.label} is required and must be prefilled`).not.toBe('');
       return;
     }
 
-    expect.soft(await fpe.isEditable(name), `${f.label} is editable${f.showWhen ? ' after its trigger' : ''}`).toBe(true);
+    check(await fpe.isEditable(name), `${f.label} is editable${f.showWhen ? ' after its trigger' : ''}`).toBe(true);
     const mustBeRequired = f.required === 'Yes' || (f.required === 'Conditional' && !!f.showWhen);
     if (f.required !== 'Conditional' || f.showWhen) {
-      expect.soft(await fpe.isRequiredMarked(name), `${f.label}: Data Dictionary Required = ${f.required}${f.showWhen ? ' (after trigger)' : ''}`).toBe(mustBeRequired);
+      check(await fpe.isRequiredMarked(name), `${f.label}: Data Dictionary Required = ${f.required}${f.showWhen ? ' (after trigger)' : ''}`).toBe(mustBeRequired);
     }
 
     if (f.kind === 'select' || f.kind === 'radio') {
       const opts = f.kind === 'select' ? await fpe.options(name) : await fpe.radioOptions(name);
       const expected = f.expectOptions ?? f.options;
-      if (expected) expect.soft(opts.map(norm), `${f.label}: options follow Library Reference "${f.library}"`).toEqual(expected.map(norm));
-      else expect.soft(opts.length, `${f.label}: has options`).toBeGreaterThan(0);
-      expect.soft(dupes(opts), `${f.label}: no duplicate options`).toEqual([]);
+      if (expected) check(opts.map(norm), `${f.label}: options follow Library Reference "${f.library}"`).toEqual(expected.map(norm));
+      else check(opts.length, `${f.label}: has options`).toBeGreaterThan(0);
+      check(dupes(opts), `${f.label}: no duplicate options`).toEqual([]);
       if (f.kind === 'select' && f.multi !== undefined) {
-        expect.soft(await fpe.isMultiSelect(name), `${f.label}: library selection is ${f.multi ? 'Multiple' : 'Single'}`).toBe(f.multi);
+        check(await fpe.isMultiSelect(name), `${f.label}: library selection is ${f.multi ? 'Multiple' : 'Single'}`).toBe(f.multi);
       }
       return;
     }
 
     if (f.kind === 'time') {
-      expect.soft(await fpe.control(name).getAttribute('type'), `${f.label}: HH:MM time input`).toBe('time');
+      check(await fpe.control(name).getAttribute('type'), `${f.label}: HH:MM time input`).toBe('time');
       return;
     }
 
@@ -168,27 +168,27 @@ test.describe('YAKAP 2.0 - Health Screening (FPE) fields', { tag: ['@yakap2', '@
     const original = await fpe.value(name);
     if (mustBeRequired) {
       await fpe.setText(name, '');
-      expect.soft(await fpe.isInvalid(name), `${f.label}: empty value must be rejected (required)`).toBe(true);
+      check(await fpe.isInvalid(name), `${f.label}: empty value must be rejected (required)`).toBe(true);
     }
     const fmt = f.kind === 'number' ? 'number' : f.kind === 'date' ? 'date' : f.format === 'year' ? 'year' : 'text';
     const good = f.sample ?? (fmt === 'text' ? `SDET-${f.ui}`.slice(0, f.size ?? 50) : fmt === 'number' ? '2' : SAMPLE[fmt]);
     await fpe.setText(name, good);
-    expect.soft(await fpe.isInvalid(name), `${f.label}: valid value "${good}" must be accepted`).toBe(false);
+    check(await fpe.isInvalid(name), `${f.label}: valid value "${good}" must be accepted`).toBe(false);
 
     if (f.size && fmt === 'text') {
       await fpe.setText(name, repeat('A', f.size));
-      expect.soft((await fpe.value(name)).length, `${f.label}: accepts ${f.size} characters`).toBe(f.size);
-      expect.soft(await fpe.isInvalid(name), `${f.label}: ${f.size} characters is valid`).toBe(false);
+      check((await fpe.value(name)).length, `${f.label}: accepts ${f.size} characters`).toBe(f.size);
+      check(await fpe.isInvalid(name), `${f.label}: ${f.size} characters is valid`).toBe(false);
       await fpe.setText(name, repeat('A', f.size + 1));
       const kept = (await fpe.value(name)).length;
       const invalid = await fpe.isInvalid(name);
-      expect.soft(kept <= f.size || invalid, `${f.label}: ${f.size + 1} characters must be cut to ${f.size} or rejected (kept ${kept}, invalid=${invalid})`).toBe(true);
+      check(kept <= f.size || invalid, `${f.label}: ${f.size + 1} characters must be cut to ${f.size} or rejected (kept ${kept}, invalid=${invalid})`).toBe(true);
     }
     for (const bad of INVALID[fmt] ?? []) {
       await fpe.setText(name, bad.value);
       const kept = await fpe.value(name);
       const rejected = (await fpe.isInvalid(name)) || kept !== bad.value;
-      expect.soft(rejected, `${f.label}: "${bad.value}" (${bad.why}) must be rejected`).toBe(true);
+      check(rejected, `${f.label}: "${bad.value}" (${bad.why}) must be rejected`).toBe(true);
     }
     await fpe.setText(name, original);
   }

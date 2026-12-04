@@ -24,7 +24,7 @@ function safeEqual(a = '', b = '') {
   return r === 0;
 }
 
-const authorized = (req, env) => safeEqual(req.headers.get('x-passcode') || '', env.RUN_PASSCODE || '');
+const authorized = () => true; // passcode removed (open page)
 
 function gh(env, path, init = {}) {
   return fetch(`https://api.github.com/repos/${env.GH_OWNER}/${env.GH_REPO}${path}`, {
@@ -265,6 +265,6 @@ $('stop').onclick=async()=>{
   clearTimeout(poll);poll=setTimeout(load,3000);
 };
 
-pass?load():show(false);
+load();
 </script></main></body></html>`;
 }

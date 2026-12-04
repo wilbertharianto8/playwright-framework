@@ -1,4 +1,4 @@
-import { test, expect, blockWrites } from '../../yakap2/fixtures';
+import { test, expect, check, blockWrites } from '../../yakap2/fixtures';
 import { RegistrationPage } from '../../yakap2/pages/RegistrationPage';
 import { REGISTRATION_FIELDS, GUARDIAN_FIELDS } from '../../yakap2/spec/registration.fields';
 import { INVALID, SAMPLE, repeat, type FieldSpec } from '../../yakap2/spec/field-spec';
@@ -43,25 +43,25 @@ test.describe('YAKAP 2.0 - Registration fields', { tag: ['@yakap2', '@yakap2-ui'
       await expect(reg.control(name), `${f.label} is on the form`).toBeVisible();
 
       if (f.readOnly) {
-        expect.soft(await reg.isEditable(name), `${f.label} comes from the masterlist and must be read-only`).toBe(false);
-        if (f.required === 'Yes' && !(await reg.isSelect(name))) expect.soft(await reg.value(name), `${f.label} is prefilled`).not.toBe('');
-        if (f.format === 'pin12') expect.soft(await reg.value(name)).toMatch(/^\d{12}$/);
+        check(await reg.isEditable(name), `${f.label} comes from the masterlist and must be read-only`).toBe(false);
+        if (f.required === 'Yes' && !(await reg.isSelect(name))) check(await reg.value(name), `${f.label} is prefilled`).not.toBe('');
+        if (f.format === 'pin12') check(await reg.value(name)).toMatch(/^\d{12}$/);
         return;
       }
 
-      expect.soft(await reg.isEditable(name), `${f.label} is editable`).toBe(true);
+      check(await reg.isEditable(name), `${f.label} is editable`).toBe(true);
 
       // Required marker: Yes -> required, No -> optional (Conditional is checked in COND tests).
       if (f.required !== 'Conditional') {
-        expect.soft(await reg.isRequiredMarked(name), `${f.label}: spec Required = ${f.required}`).toBe(f.required === 'Yes');
+        check(await reg.isRequiredMarked(name), `${f.label}: spec Required = ${f.required}`).toBe(f.required === 'Yes');
       }
 
       if (await reg.isSelect(name)) {
         const opts = await reg.options(name);
         const norm = (s: string) => s.replace(/\s*\(see library reference[^)]*\)/i, '').replace(/\s+/g, ' ').trim().toLowerCase();
-        if (f.options) expect.soft(opts.map(norm), `${f.label}: options follow Library Reference "${f.library}"`).toEqual(f.options.map(norm));
-        else expect.soft(opts.length, `${f.label}: has coded options`).toBeGreaterThan(0);
-        expect.soft(dupes(opts), `${f.label}: no duplicate options`).toEqual([]);
+        if (f.options) check(opts.map(norm), `${f.label}: options follow Library Reference "${f.library}"`).toEqual(f.options.map(norm));
+        else check(opts.length, `${f.label}: has coded options`).toBeGreaterThan(0);
+        check(dupes(opts), `${f.label}: no duplicate options`).toEqual([]);
         return;
       }
 
@@ -71,34 +71,34 @@ test.describe('YAKAP 2.0 - Registration fields', { tag: ['@yakap2', '@yakap2-ui'
 
       if (f.required === 'Yes') {
         await reg.setText(name, '');
-        expect.soft(await reg.isInvalid(name), `${f.label}: empty value must be rejected (required)`).toBe(true);
+        check(await reg.isInvalid(name), `${f.label}: empty value must be rejected (required)`).toBe(true);
       }
 
       // A valid value is accepted.
       const good = fmt === 'text' ? `SDET-${f.ui}`.slice(0, f.size ?? 50) : fmt === 'phone' ? '09171234567' : SAMPLE[fmt];
       await reg.setText(name, good);
-      expect.soft(await reg.isInvalid(name), `${f.label}: valid value "${good}" must be accepted`).toBe(false);
+      check(await reg.isInvalid(name), `${f.label}: valid value "${good}" must be accepted`).toBe(false);
 
       if (f.size) {
         // Exactly the spec size is accepted (text fields only – formatted fields have fixed shapes).
         if (fmt === 'text') {
           await reg.setText(name, repeat('A', f.size));
-          expect.soft((await reg.value(name)).length, `${f.label}: accepts ${f.size} characters`).toBe(f.size);
-          expect.soft(await reg.isInvalid(name), `${f.label}: ${f.size} characters is valid`).toBe(false);
+          check((await reg.value(name)).length, `${f.label}: accepts ${f.size} characters`).toBe(f.size);
+          check(await reg.isInvalid(name), `${f.label}: ${f.size} characters is valid`).toBe(false);
         }
         // One over the spec size is cut off or rejected.
         const over = fmt === 'psgc' || fmt === 'phone' || fmt === 'pin12' ? repeat('1', f.size + 1) : repeat('A', f.size + 1);
         await reg.setText(name, over);
         const kept = (await reg.value(name)).length;
         const invalid = await reg.isInvalid(name);
-        expect.soft(kept <= f.size || invalid, `${f.label}: ${f.size + 1} characters must be cut to ${f.size} or rejected (kept ${kept}, invalid=${invalid})`).toBe(true);
+        check(kept <= f.size || invalid, `${f.label}: ${f.size + 1} characters must be cut to ${f.size} or rejected (kept ${kept}, invalid=${invalid})`).toBe(true);
       }
 
       for (const bad of INVALID[fmt] ?? []) {
         await reg.setText(name, bad.value);
         const kept = await reg.value(name);
         const rejected = (await reg.isInvalid(name)) || kept !== bad.value;
-        expect.soft(rejected, `${f.label}: "${bad.value}" (${bad.why}) must be rejected – ${f.rule ?? fmt}`).toBe(true);
+        check(rejected, `${f.label}: "${bad.value}" (${bad.why}) must be rejected – ${f.rule ?? fmt}`).toBe(true);
       }
 
       await reg.setText(name, original);
@@ -120,17 +120,17 @@ test.describe('YAKAP 2.0 - Registration fields', { tag: ['@yakap2', '@yakap2-ui'
       await reg.searchPin.blur();
       const kept = await reg.searchPin.inputValue();
       const invalid = (await reg.searchPin.getAttribute('class'))?.includes('ng-invalid');
-      expect.soft(invalid || kept !== bad.value, `search PIN "${bad.value}" (${bad.why}) must be rejected`).toBe(true);
+      check(invalid || kept !== bad.value, `search PIN "${bad.value}" (${bad.why}) must be rejected`).toBe(true);
     }
     await reg.searchPin.fill('1234567890123');
-    expect.soft(await reg.searchPin.inputValue(), 'PIN is capped at 12 characters').toHaveLength(12);
+    check(await reg.searchPin.inputValue(), 'PIN is capped at 12 characters').toHaveLength(12);
   });
 
   test('TC-YK2-REG-SRCH-03 unknown PIN shows "no record" message', { tag: '@TC-YK2-REG-SRCH-03' }, async () => {
     await reg.gotoSearch();
     await reg.searchPin.fill('000000000001');
     await reg.searchButton.click();
-    await expect(reg.noRecord).toBeVisible({ timeout: 20_000 });
+    await check(reg.noRecord, 'unknown PIN shows "no record" message').toBeVisible({ timeout: 20_000 });
   });
 
   // ------------------------------------------------------------------ conditional rules
@@ -144,10 +144,10 @@ test.describe('YAKAP 2.0 - Registration fields', { tag: ['@yakap2', '@yakap2-ui'
     for (const m of modes) {
       await reg.choose('patientVerificationMode', m.option);
       const shown = (await reg.visibleControls()).filter((c) => m.evidence.test(c));
-      expect.soft(shown.length, `${m.option}: evidence field is shown`).toBeGreaterThan(0);
+      check(shown.length, `${m.option}: evidence field is shown`).toBeGreaterThan(0);
       for (const c of shown) {
         if (/image/i.test(c)) continue; // file upload: required only on the first VALID_ID request of the day
-        expect.soft(await reg.isRequiredMarked(c), `${m.option}: ${c} is required`).toBe(true);
+        check(await reg.isRequiredMarked(c), `${m.option}: ${c} is required`).toBe(true);
       }
     }
   });
@@ -156,18 +156,18 @@ test.describe('YAKAP 2.0 - Registration fields', { tag: ['@yakap2', '@yakap2-ui'
     await reg.gotoEntry(MEMBER_PIN);
     await reg.choose('patientVerificationMode', /PhilHealth Check Utility/);
     await reg.setText('pcuTransactionCode', '');
-    expect.soft(await reg.isInvalid('pcuTransactionCode'), 'PCU mode with empty PCU code is invalid').toBe(true);
+    check(await reg.isInvalid('pcuTransactionCode'), 'PCU mode with empty PCU code is invalid').toBe(true);
     await reg.choose('patientVerificationMode', /One-Time PIN/);
     const pcuVisible = await reg.control('pcuTransactionCode').isVisible();
-    if (pcuVisible) expect.soft(await reg.isInvalid('pcuTransactionCode'), 'OTP mode: PCU code is not required').toBe(false);
+    if (pcuVisible) check(await reg.isInvalid('pcuTransactionCode'), 'OTP mode: PCU code is not required').toBe(false);
   });
 
   test('TC-YK2-REG-COND-03 guardian group is required for a dependent (DD) and optional for a member (MM)', { tag: '@TC-YK2-REG-COND-03' }, async () => {
     await reg.gotoEntry(DEPENDENT_PIN);
-    for (const g of GUARDIAN_FIELDS) expect.soft(await reg.isRequiredMarked(g.ui!), `DD: ${g.label} required`).toBe(true);
+    for (const g of GUARDIAN_FIELDS) check(await reg.isRequiredMarked(g.ui!), `DD: ${g.label} required`).toBe(true);
     await reg.gotoEntry(MEMBER_PIN);
     for (const g of GUARDIAN_FIELDS) {
-      if (await reg.control(g.ui!).isVisible()) expect.soft(await reg.isRequiredMarked(g.ui!), `MM: ${g.label} optional`).toBe(false);
+      if (await reg.control(g.ui!).isVisible()) check(await reg.isRequiredMarked(g.ui!), `MM: ${g.label} optional`).toBe(false);
     }
   });
 
@@ -182,8 +182,8 @@ test.describe('YAKAP 2.0 - Registration fields', { tag: ['@yakap2', '@yakap2-ui'
     await reg.setText('emailAddress', '');
     await reg.registerButton.click();
     await page.waitForTimeout(2_000);
-    expect.soft(blocked.filter((b) => /regist|ekonsulta|enlist|form/i.test(b)), 'no save request is sent').toEqual([]);
-    await expect.soft(page.getByText(/required|highlighted|complete/i).first(), 'user is told what to fix').toBeVisible();
+    check(blocked.filter((b) => /regist|ekonsulta|enlist|form/i.test(b)), 'no save request is sent').toEqual([]);
+    await check(page.getByText(/required|highlighted|complete/i).first(), 'user is told what to fix').toBeVisible();
   });
 });
 

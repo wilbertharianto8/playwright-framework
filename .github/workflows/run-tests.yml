@@ -134,4 +134,6 @@ jobs:
         run: |
           PROJECT="${{ vars.CF_PAGES_PROJECT || 'pw-test-report' }}"
           npx --yes wrangler@4 pages project create "$PROJECT" --production-branch=main 2>/dev/null || true
+          # Pages rejects files over 25 MiB (large traces); they stay in the test-report artifact
+          find playwright-report -type f -size +24M -print -delete
           npx --yes wrangler@4 pages deploy playwright-report --project-name="$PROJECT" --branch=main --commit-dirty=true

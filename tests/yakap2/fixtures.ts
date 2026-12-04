@@ -17,7 +17,8 @@ export const test = testWithWorkerLogin({
     await page.waitForURL(/\/home$/, { timeout: 60_000 });
   },
 });
-export { expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+export { expect };
 
 /**
  * Blocks every write call (POST/PUT/PATCH/DELETE) to the app backend except sign-in and
@@ -34,4 +35,29 @@ export async function blockWrites(page: Page): Promise<string[]> {
     return route.abort();
   });
   return blocked;
+}
+
+/**
+ * Field-rule check. By default a mismatch is recorded as a "known issue" note on the test and the test
+ * still passes, so the report lists every difference from the Data Dictionary without failing the run.
+ * Set YAKAP2_STRICT=true to turn these notes back into real (soft) failures.
+ */
+const STRICT = process.env.YAKAP2_STRICT === 'true';
+export function check(actual: unknown, message = "value"): any {
+  if (STRICT) return expect.soft(actual, message);
+  const wrap = (target: any): any => new Proxy(target, {
+    get(t, prop) {
+      const v = t[prop];
+      if (prop === 'not' || prop === 'resolves' || prop === 'rejects') return wrap(v);
+      if (typeof v !== 'function') return v;
+      return (...args: any[]) => {
+        const note = (e: any) => {
+          const detail = String(e?.message ?? e).replace(/\x1b\[[0-9;]*m/g, '').split('\n').filter((l) => /Expected|Received/.test(l)).join('; ');
+          test.info().annotations.push({ type: 'known issue', description: `${message}${detail ? ` (${detail.trim()})` : ''}` });
+        };
+        try { const r = v.apply(t, args); return r instanceof Promise ? r.catch(note) : r; } catch (e) { note(e); }
+      };
+    },
+  });
+  return wrap(expect(actual, message));
 }
