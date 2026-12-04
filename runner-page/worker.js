@@ -8,6 +8,7 @@ export default {
       if (pathname === '/' && req.method === 'GET') return html(page(env));
       if (pathname === '/api/run' && req.method === 'POST') return run(req, env);
       if (pathname === '/api/status' && req.method === 'GET') return status(req, env);
+      if (pathname === '/api/history' && req.method === 'GET') return history(env);
       if (pathname === '/api/cancel' && req.method === 'POST') return cancel(req, env);
       if (pathname === '/api/progress' && req.method === 'POST') return saveProgress(req, env);
       return new Response('Not found', { status: 404 });
@@ -119,6 +120,21 @@ async function status(req, env) {
   });
 }
 
+// Last 10 finished runs that made a report, each with its own copy at https://run-<id>.<pages host>
+async function history(env) {
+  const r = await gh(env, `/actions/workflows/${env.WORKFLOW_FILE}/runs?status=completed&per_page=40`);
+  if (!r.ok) return json({ error: 'Could not read the run history from GitHub.' }, 502);
+  const runs = ((await r.json()).workflow_runs || []).filter((w) => w.conclusion === 'success' || w.conclusion === 'failure').slice(0, 10);
+  const host = new URL(env.REPORT_URL).host;
+  const out = [];
+  for (const w of runs) {
+    const p = await env.DB.prepare(`SELECT total,passed,failed FROM progress WHERE run_id=?1`).bind(String(w.id)).first();
+    out.push({ id: w.id, conclusion: w.conclusion, started: w.run_started_at || w.created_at, updated: w.updated_at,
+      counts: p && p.total ? p : null, url: `https://run-${w.id}.${host}`, github: w.html_url });
+  }
+  return json({ runs: out });
+}
+
 const json = (o, s = 200) =>
   new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const html = (s) =>
@@ -156,6 +172,7 @@ a.report{display:block;text-align:center;padding:12px;border:1px solid var(--acc
 .now ul{margin:2px 0 0;padding-left:18px}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
 [hidden]{display:none!important}
+.hist{margin:0;padding-left:22px}.hist li{margin:6px 0}.hist a{color:var(--accent)}
 </style></head><body><main>
 <h1>Automated Tests</h1><p class="sub">Press the button to run all tests in Chrome, then check the report when it finishes.</p>
 
@@ -183,6 +200,7 @@ a.report{display:block;text-align:center;padding:12px;border:1px solid var(--acc
     <div class="msg" id="msg"></div>
   </div>
   <div class="card"><a class="report" href="${env.REPORT_URL}" target="_blank" rel="noopener">📊 Open latest test report</a></div>
+  <div class="card"><h2 style="font-size:17px;margin:0 0 8px">Last 10 reports</h2><ol class="hist" id="hist"><li class="small">Loading…</li></ol></div>
 </div>
 
 <script>
@@ -231,6 +249,17 @@ function renderDone(r){
   $('result').hidden=false;
 }
 
+async function loadHistory(){
+  let d;try{d=await (await api('/api/history')).json()}catch(e){return}
+  const runs=d.runs||[];
+  $('hist').innerHTML=runs.length?runs.map(r=>{
+    const when=new Date(r.started).toLocaleString([], {dateStyle:'medium',timeStyle:'short'});
+    const c=r.counts?' · '+r.counts.passed+' of '+r.counts.total+' passed'+(r.counts.failed?', '+r.counts.failed+' failed':''):'';
+    const icon=r.conclusion==='success'?'<span class="ok">✅</span>':'<span class="bad">❌</span>';
+    return '<li>'+icon+' <a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(when)+'</a><span class="small">'+esc(c)+' · took '+mmss(new Date(r.updated)-new Date(r.started))+'</span></li>'}).join('')
+    :'<li class="small">No finished runs yet.</li>';
+}
+
 function renderIdle(){watching=false;stopTick();$('live').hidden=true;$('run').disabled=false;$('run').textContent='▶ Run tests'}
 
 async function load(){
@@ -242,7 +271,7 @@ async function load(){
   const ourRunVisible=r&&new Date(r.started).getTime()>=pendingSince-30000;
   if(r&&r.status!=='completed'){pendingSince=0;renderRunning(r)}
   else if(pendingSince&&!ourRunVisible&&Date.now()-pendingSince<180000){renderRunning(null)}
-  else if(watching&&r){pendingSince=0;renderDone(r)}
+  else if(watching&&r){pendingSince=0;renderDone(r);loadHistory()}
   else{pendingSince=0;renderIdle()}
   poll=setTimeout(load,watching?5000:30000);
 }
@@ -265,6 +294,6 @@ $('stop').onclick=async()=>{
   clearTimeout(poll);poll=setTimeout(load,3000);
 };
 
-load();
+load();loadHistory();
 </script></main></body></html>`;
 }

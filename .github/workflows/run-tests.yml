@@ -137,3 +137,5 @@ jobs:
           # Pages rejects files over 25 MiB (large traces); they stay in the test-report artifact
           find playwright-report -type f -size +24M -print -delete
           npx --yes wrangler@4 pages deploy playwright-report --project-name="$PROJECT" --branch=main --commit-dirty=true
+          # per-run copy, listed under "Last 10 reports" on the runner page: https://run-<id>.<project>.pages.dev
+          npx --yes wrangler@4 pages deploy playwright-report --project-name="$PROJECT" --branch="run-${{ github.run_id }}" --commit-dirty=true
