@@ -10,8 +10,9 @@ Automated browser tests that **anyone can run from the GitHub website**. No inst
 2. The first time, type the **passcode** and press **Continue**. It is remembered on that device.
 3. All tests run in Chrome every time, so there is nothing to choose.
 4. Press **▶ Run tests**.
-5. A spinning icon shows while the tests are running (usually a few minutes). The button is locked until they finish, so a second run can't start by accident.
-6. When it says **✅ Finished** or **❌ Finished**, press **📊 Open latest test report** to see the results for every test. Failed tests include a screenshot, a video and a step-by-step replay.
+5. While the tests run, the page shows a spinning icon, a timer (minutes:seconds), how many test cases have finished (for example **3 of 5**, with passed and failed counts) and which test case is running now. The Run button is locked until the run ends.
+   - Need to cancel? Press **⏹ Force stop** and confirm. The run stops within a few seconds.
+6. When it says **✅ Finished**, **❌ Finished** or **⏹ Stopped**, press **📊 Open latest test report** to see the results for every test. Failed tests include a screenshot, a video and a step-by-step replay.
 
 > Tests also run automatically every weekday morning and whenever code is changed.
 
@@ -37,6 +38,8 @@ How it fits together: the boss opens the **runner page** (a Cloudflare Worker), 
 4. Send your boss the workers.dev link and the passcode.
 5. *(Optional)* Repo secrets `APP_USERNAME` / `APP_PASSWORD` and repo variable `BASE_URL` for the app under test.
 6. *(Recommended)* Anyone with the report URL can open it. To lock it down, put both URLs behind **Cloudflare Zero Trust → Access** with an email one-time-PIN rule (free for up to 50 users). Your boss then signs in with their email, and still needs no GitHub account.
+
+Live progress: the reporter `tests/progress-reporter.ts` posts progress to the page's `/api/progress` during CI runs. It needs the repo variable `PROGRESS_URL` (the runner page URL) and the secret `PROGRESS_TOKEN`, which must match the Worker secret `PROGRESS_TOKEN`. Progress is stored in the D1 database `test-runner-progress` (create the table from `runner-page/migrations/0001_progress.sql`). Rows older than 7 days are deleted automatically.
 
 Local preview of the runner page: put `GH_TOKEN=...` and `RUN_PASSCODE=...` in `runner-page/.dev.vars` (git-ignored), then run `npx wrangler dev`.
 

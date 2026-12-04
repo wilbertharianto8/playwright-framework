@@ -227,7 +227,7 @@ function renderDone(r){
   if(r.conclusion==='success')head='<span class="ok">✅ Finished: all tests passed.</span>';
   else if(r.conclusion==='cancelled')head='<span class="bad">⏹ Stopped before finishing.</span>';
   else head='<span class="bad">❌ Finished: some tests failed.</span>';
-  $('result').innerHTML='<div class="row">'+head+'</div><div class="small">Took '+dur+counts+'. Open the report for details.</div>';
+  $('result').innerHTML='<div class="row">'+head+'</div><div class="small">Took '+dur+counts+(r.conclusion==='cancelled'?'. No new report was made.':'. Open the report for details.')+'</div>';
   $('result').hidden=false;
 }
 

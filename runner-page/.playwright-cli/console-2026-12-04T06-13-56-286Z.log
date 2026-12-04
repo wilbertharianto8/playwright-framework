@@ -43,3 +43,78 @@ Subsequent non-fatal errors won't be logged; see https://fburl.com/debugjs. {col
 [  116327ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOriginAfterDefaultedToSameOriginByCoepAndDip @ https://pps.whatsapp.net/m1/v/t24/AQNO9I_vLGe8IGbN9xfS0GfBjaCXeD_ckUsUuFqskRSc4hpO4I0G-bYnsAy1-lsYJF9k6ZbKPD3Z5_RB8iMVlRbWk-A-6SgBXXGNzK8lazIFTw6M0m1Cq4kMZiA2zarTWn3nf2EpFU429F2FypRbDh_XxmxUtb4?stp=dst-jpg_s192x192_tt6&ccb=10-5&oh=01_Q5Aa6AEMR7khCJOn5eKx2osF0eoO-cB0WDoUrMlK1RHWnCdSZQ&oe=6B113CBE&_nc_sid=5e03e0&_nc_cat=104:1
 [  116334ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOriginAfterDefaultedToSameOriginByCoepAndDip @ https://pps.whatsapp.net/m1/v/t24/AQN3p6J5js-_Dur0CTmWJ5ppmQGNjrh4sGIEbfHfZ2o_niGsCUs25qGbsJmB5pEFpGrB8mkfCSWqWXH5aYWv3d-3rgmGvrmBvcM9MHKMWDkTplibihLNtUwdtkG0W2re8K9ynVK83UC-jfYS72hWDr8htfEdC9E?stp=dst-jpg_s192x192_tt6&ccb=10-5&oh=01_Q5Aa6AHTu8oXGZ6UdoHhNxw2QRY-i-bIn5w5lyNo1fadbJe9HQ&oe=6B111F6D&_nc_sid=5e03e0&_nc_cat=102:1
 [  116339ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://pps.whatsapp.net/v/t61.24694-24/324044191_667421242009877_5561382176945929787_n.jpg?stp=dst-jpg_s192x192_tt6&ccb=11-4&oh=01_Q5Aa6AHSBfsG2zERjlzShfB6AsX-y_OymYTAhy3CtwGEXXpBjg&oe=6B1121F6&_nc_sid=5e03e0&_nc_cat=110:1
+[  131002ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  131020ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  131054ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  131070ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  131087ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  131104ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  131120ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  131137ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  131772ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  131787ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  131804ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  131821ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  131837ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  131854ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  131870ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132306ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132320ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132353ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132370ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132387ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132404ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132420ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132437ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132454ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132470ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132487ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132503ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132520ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132537ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132554ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132570ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  132645ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133646ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133670ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133687ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133704ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133720ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133736ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133754ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133770ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133787ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133804ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133820ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133837ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133854ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133870ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133887ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  133904ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  134112ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  134136ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  134154ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  134170ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  134187ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  134204ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  134220ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  134237ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  134253ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  134270ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  134287ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  134291ms] [WARNING] The resource https://static.whatsapp.net/rsrc.php/v4/yo/r/Z8gqq1M2XaO1O2msKBzkyH_XuD2_0JUVCUsJvokYd4vaZoDIOu-9a6M5jUvRySQq2DItvC2OW1uG9OiIAkacu520yjD1EOwQhZs2K5yaJM5Ik6XpriFcncWqpsMMPFaGXxJEV1NEHCTIsNDqDng94rAOIK-jaKA41RVUi.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://web.whatsapp.com/:1
+[  134304ms] [ERROR] Unable to preventDefault inside passive event listener invocation. @ https://static.whatsapp.net/rsrc.php/v4/yE/r/RN1zbSSzsBg.js:32
+[  140475ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'attribution-reporting'. @ :1
+[  140475ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'shared-storage'. @ :1
+[  140475ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'shared-storage-select-url'. @ :1
+[  140486ms] [ERROR] Loading the image 'https://static.whatsapp.net/rsrc.php/yd/r/PfkSLByWV8O.webp' violates the following Content Security Policy directive: "img-src 'self' blob:". The action has been blocked. @ https://webtp.whatsapp.net/pdf-viewer/?locale=id_ID:1
+[  140486ms] [ERROR] Loading the image 'https://static.whatsapp.net/rsrc.php/yI/r/EoOh62-jiPS.webp' violates the following Content Security Policy directive: "img-src 'self' blob:". The action has been blocked. @ https://webtp.whatsapp.net/pdf-viewer/?locale=id_ID:1
+[  140915ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://static.whatsapp.net/rsrc.php/v4/yd/r/ZpmxmN5sr8t.js:251
+[  141037ms] [ERROR] Permissions policy violation: focus-without-user-activation is not allowed in this document. @ https://static.whatsapp.net/rsrc.php/v4iSC-4/yx/l/id_ID-j/VJRdJLdDUOA.js:78
+[  141597ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://web.whatsapp.com/video/unified_cvc/:1
+[  141629ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://web.whatsapp.com/video/unified_cvc/:1
+[  143148ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://web.whatsapp.com/video/unified_cvc/:1
+[  143166ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://web.whatsapp.com/video/unified_cvc/:1
+[  144725ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://web.whatsapp.com/video/unified_cvc/:1
+[  145450ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://web.whatsapp.com/video/unified_cvc/:1
+[  146990ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://web.whatsapp.com/video/unified_cvc/:1
