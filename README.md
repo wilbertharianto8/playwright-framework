@@ -8,7 +8,7 @@ Automated browser tests that **anyone can run from the GitHub website**. No inst
 
 1. Open the **test runner page** link the QA team gave you (bookmark it, it works on a phone too).
 2. The first time, type the **passcode** and press **Continue**. It is remembered on that device.
-3. Pick **Which browser?** (`chromium` is fine). All tests run every time.
+3. All tests run in Chrome every time, so there is nothing to choose.
 4. Press **▶ Run tests**.
 5. Wait a few minutes, then press **📊 Open latest test report** to see the results for every test. Failed tests include a screenshot, a video and a step-by-step replay.
 
