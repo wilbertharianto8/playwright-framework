@@ -10,8 +10,7 @@ Automated browser tests that **anyone can run from the GitHub website**. No inst
 2. The first time, type the **passcode** and press **Continue**. It is remembered on that device.
 3. Pick **Which tests?** (`smoke` = quick check, `regression` = full check) and **Which browser?** (`chromium` is fine).
 4. Press **▶ Run tests**.
-5. Wait a few minutes. Under **Recent runs** you'll see ✅ All passed or ❌ Some failed (the page refreshes itself).
-6. Press **📊 Open latest test report** to see every test. Failed tests include a screenshot, video and step-by-step replay.
+5. Wait a few minutes, then press **📊 Open latest test report** to see the results for every test. Failed tests include a screenshot, a video and a step-by-step replay.
 
 > Tests also run automatically every weekday morning and whenever code is changed.
 
