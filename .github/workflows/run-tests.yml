@@ -50,6 +50,8 @@ jobs:
       SUITE: ${{ inputs.suite || 'smoke' }}
       BROWSER: ${{ inputs.browser || 'chromium' }}
       HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      PROGRESS_URL: ${{ vars.PROGRESS_URL }}
+      PROGRESS_TOKEN: ${{ secrets.PROGRESS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 

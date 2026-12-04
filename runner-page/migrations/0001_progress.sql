@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS progress (
+  run_id   TEXT PRIMARY KEY,
+  total    INTEGER NOT NULL DEFAULT 0,
+  done     INTEGER NOT NULL DEFAULT 0,
+  passed   INTEGER NOT NULL DEFAULT 0,
+  failed   INTEGER NOT NULL DEFAULT 0,
+  current  TEXT    NOT NULL DEFAULT '[]',
+  updated  TEXT    NOT NULL
+);

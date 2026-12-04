@@ -14,6 +14,7 @@ export default defineConfig({
     ['list'],
     ['html', { open: 'never', outputFolder: 'playwright-report' }],
     ['json', { outputFile: 'test-results/results.json' }],
+    ['./tests/progress-reporter.ts'],
   ],
   use: {
     baseURL: process.env.BASE_URL || 'https://www.saucedemo.com',

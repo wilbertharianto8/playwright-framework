@@ -12,3 +12,11 @@ BRANCH = "main"
 # Secrets (set with `npx wrangler secret put <NAME>`, never commit them):
 #   GH_TOKEN      fine-grained token, this repo only, permission "Actions: Read and write"
 #   RUN_PASSCODE  the passcode you give your boss
+
+# Live test progress (written by the Playwright progress reporter during a run)
+[[d1_databases]]
+binding = "DB"
+database_name = "test-runner-progress"
+database_id = "39aa054c-4561-4ce6-92e2-8502abad1f65"
+
+# Extra secret: PROGRESS_TOKEN  shared with the GitHub secret of the same name
