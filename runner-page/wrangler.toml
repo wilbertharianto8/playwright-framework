@@ -3,10 +3,10 @@ main = "worker.js"
 compatibility_date = "2026-11-01"
 
 [vars]
-GH_OWNER = "CHANGE_ME"           # GitHub user/org that owns the repo
+GH_OWNER = "wilbertharianto8"           # GitHub user/org that owns the repo
 GH_REPO = "playwright-framework"
 WORKFLOW_FILE = "run-tests.yml"
-REPORT_URL = "https://CHANGE_ME.pages.dev"   # Cloudflare Pages project for reports
+REPORT_URL = "https://pw-test-report.pages.dev"   # Cloudflare Pages project for reports
 BRANCH = "main"
 
 # Secrets (set with `npx wrangler secret put <NAME>`, never commit them):
