@@ -10,7 +10,8 @@ Automated browser tests that **anyone can run from the GitHub website**. No inst
 2. The first time, type the **passcode** and press **Continue**. It is remembered on that device.
 3. All tests run in Chrome every time, so there is nothing to choose.
 4. Press **▶ Run tests**.
-5. Wait a few minutes, then press **📊 Open latest test report** to see the results for every test. Failed tests include a screenshot, a video and a step-by-step replay.
+5. A spinning icon shows while the tests are running (usually a few minutes). The button is locked until they finish, so a second run can't start by accident.
+6. When it says **✅ Finished** or **❌ Finished**, press **📊 Open latest test report** to see the results for every test. Failed tests include a screenshot, a video and a step-by-step replay.
 
 > Tests also run automatically every weekday morning and whenever code is changed.
 

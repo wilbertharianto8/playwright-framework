@@ -92,6 +92,11 @@ button:disabled{opacity:.6;cursor:wait}
 .msg{margin-top:12px;min-height:1.5em;font-weight:600}
 a.report{display:block;text-align:center;padding:12px;border:1px solid var(--accent);border-radius:10px;color:var(--accent);font-weight:700;text-decoration:none}
 ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}li:first-child{border-top:0}
+.status{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--bg);font-weight:600}
+.status[hidden]{display:none}
+.spin{flex:none;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.muted{color:var(--muted);font-size:14px}
 </style></head><body><main>
 <h1>Automated Tests</h1><p class="sub">Press the button to run all tests in Chrome, then check the report in a few minutes.</p>
@@ -101,7 +106,9 @@ ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-betw
 </div>
 <div id="app" hidden>
 <div class="card">
-  <button id="run">▶ Run tests</button><div class="msg" id="msg"></div>
+  <button id="run">▶ Run tests</button>
+  <div class="status" id="status" role="status" aria-live="polite" hidden><span class="spin" id="spin"></span><span id="statusText"></span></div>
+  <div class="msg" id="msg"></div>
 </div>
 <div class="card"><a class="report" href="${env.REPORT_URL}" target="_blank" rel="noopener">📊 Open latest test report</a></div>
 </div>
@@ -110,18 +117,42 @@ const $=id=>document.getElementById(id);
 let pass='';try{pass=localStorage.getItem('pc')||''}catch(e){}
 const api=(p,o={})=>fetch(p,{...o,headers:{'x-passcode':pass,'content-type':'application/json'}});
 function show(ok){$('login').hidden=ok;$('app').hidden=!ok}
+let timer,pendingSince=0,wasBusy=false;
+function ago(t){const m=Math.max(0,Math.round((Date.now()-new Date(t))/60000));return m<1?'just now':m+' min ago'}
+function setBusy(text){
+  $('status').hidden=false;$('spin').hidden=false;$('statusText').textContent=text;
+  $('run').disabled=true;$('run').textContent='Tests are running…';$('msg').textContent='';
+}
+function setIdle(){$('run').disabled=false;$('run').textContent='▶ Run tests'}
+function setDone(ok){
+  setIdle();$('spin').hidden=true;$('status').hidden=false;
+  $('statusText').innerHTML=ok?'<span class="ok">✅ Finished: all tests passed.</span> Open the report for details.'
+                             :'<span class="bad">❌ Finished: some tests failed.</span> Open the report to see which.';
+}
 async function load(){
-  const r=await api('/api/status');
-  show(r.status!==401);
+  clearTimeout(timer);
+  let r;try{r=await api('/api/status')}catch(e){timer=setTimeout(load,15000);return}
+  if(r.status===401){show(false);return}
+  show(true);
+  const d=await r.json().catch(()=>({}));
+  const run=(d.runs||[])[0];
+  const busy=run&&run.status!=='completed';
+  const ourRunVisible=run&&new Date(run.started).getTime()>=pendingSince-30000;
+  if(busy){pendingSince=0;wasBusy=true;setBusy('Tests are running… started '+ago(run.started)+'. This usually takes a few minutes.')}
+  else if(pendingSince&&!ourRunVisible&&Date.now()-pendingSince<180000){setBusy('Starting the tests…')}
+  else if(wasBusy&&run){wasBusy=false;pendingSince=0;setDone(run.conclusion==='success')}
+  else{pendingSince=0;setIdle();if(!$('spin').hidden)$('status').hidden=true}
+  timer=setTimeout(load,(busy||pendingSince)?10000:30000);
 }
 $('save').onclick=async()=>{pass=$('pc').value;try{localStorage.setItem('pc',pass)}catch(e){}
   const r=await api('/api/status');if(r.status===401){$('loginMsg').textContent='Wrong passcode.';return}load()};
-$('run').onclick=async()=>{const b=$('run');b.disabled=true;$('msg').textContent='Starting…';$('msg').className='msg';
+$('run').onclick=async()=>{
+  setBusy('Starting the tests…');
   const r=await api('/api/run',{method:'POST',body:JSON.stringify({suite:'all',browser:'chromium'})});
   const d=await r.json().catch(()=>({}));
-  if(r.ok){$('msg').textContent='✅ Started! Open the test report in a few minutes to see the results.';$('msg').className='msg ok'}
-  else{$('msg').textContent=d.error||'Could not start.';$('msg').className='msg bad'}
-  b.disabled=false};
+  if(r.ok){pendingSince=Date.now();clearTimeout(timer);timer=setTimeout(load,8000)}
+  else{setIdle();$('status').hidden=true;$('msg').textContent=d.error||'Could not start.';$('msg').className='msg bad'}
+};
 pass?load():show(false);
 </script></main></body></html>`;
 }
