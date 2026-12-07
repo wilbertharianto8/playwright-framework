@@ -50,6 +50,8 @@ jobs:
       # YAKAP 2.0 (RING Embrace) tests skip when these secrets are not set
       EMBRACE_USERNAME: ${{ secrets.EMBRACE_USERNAME }}
       EMBRACE_PASSWORD: ${{ secrets.EMBRACE_PASSWORD }}
+      # New page per test (per-test trace/video) instead of one shared page per worker
+      YAKAP2_FRESH_PAGE: 'true'
       PCAPI_BASE_URL: ${{ secrets.PCAPI_BASE_URL }}
       PCAPI_SOFTWARE_CERT_ID: ${{ secrets.PCAPI_SOFTWARE_CERT_ID }}
       PCAPI_ACCRE_NO: ${{ secrets.PCAPI_ACCRE_NO }}
