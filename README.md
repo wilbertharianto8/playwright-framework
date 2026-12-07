@@ -63,3 +63,10 @@ runner-page/                      # no-login "Run tests" page (Cloudflare Worker
 
 ### Adding a test
 Create `tests/specs/<feature>.spec.ts`, import `test`/`expect` from `../fixtures`, and put `@smoke` and/or `@regression` in the title so it appears in the dropdown suites. Test data uses `sdetPrefix()` → `SDET-DDMMYY-hhmmss`.
+
+## Speed: sign-in and page reuse (YAKAP 2.0 UI tests)
+
+- The signed-in session is saved to `.auth/yakap2-<worker>.json` (git-ignored) and reused across runs. A real login only happens when it is older than `YAKAP2_AUTH_MAX_AGE_H` hours (default 8) or no longer signed in. Delete `.auth/` to force a fresh login.
+- Each worker keeps one browser page for all its tests, so the app is not rebuilt for every test. Routes are cleared after each test, and a screenshot is attached when a test fails.
+- The FPE form URL is remembered after the first search, so later tests open the form directly.
+- `YAKAP2_FRESH_PAGE=true` brings back a new page per test, with per-test trace and video, for debugging.

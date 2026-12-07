@@ -3,6 +3,9 @@ import { click, fill, verify } from '../support/highlight';
 import { RegistrationPage } from './RegistrationPage';
 import type { Step, Trigger } from '../spec/fpe.fields';
 
+/** FPE form URL per PIN, found once per worker. */
+const formUrls = new Map<string, string>();
+
 /**
  * Health Screening & Assessment (FPE): patient search + 6-step FPE form.
  * Control names repeat across steps (bpSystolic is in Medical History, Family History and Vital Signs),
@@ -18,6 +21,14 @@ export class HealthScreeningPage extends RegistrationPage {
 
   /** Searches the PIN and opens its FPE form from the Case No. link. */
   async gotoForm(pin: string) {
+    // After the first search in this worker, open the form URL directly (skips search + row click).
+    const known = formUrls.get(pin);
+    if (known) {
+      await this.page.goto(known);
+      const shown = await this.control('fpeClassification').waitFor({ timeout: 20_000 }).then(() => true, () => false);
+      if (shown) return;
+      formUrls.delete(pin);
+    }
     await this.gotoSearch();
     await fill(this.searchBox, pin);
     await click(this.page.getByRole('button', { name: 'Search', exact: true }));
@@ -26,6 +37,7 @@ export class HealthScreeningPage extends RegistrationPage {
     await click(row.locator('td').nth(1).locator('*').first());
     await this.page.waitForURL(/add-health-screening-record|health-screening/, { timeout: 45_000 });
     await verify(this.control('fpeClassification'), 'FPE form shown', (l) => expect(l).toBeVisible({ timeout: 45_000 }));
+    formUrls.set(pin, this.page.url());
   }
 
   async step(name: Step) {
