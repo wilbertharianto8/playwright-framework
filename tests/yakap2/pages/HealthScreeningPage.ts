@@ -57,18 +57,26 @@ export class HealthScreeningPage extends RegistrationPage {
 
   async trigger(t: Trigger | Trigger[]) {
     if (Array.isArray(t)) { for (const x of t) await this.trigger(x); return; }
-    if (t.kind === 'select') return this.choose(t.ui, t.option);
+    // Fail fast (no actionTimeout is configured): a missing trigger must not burn the whole test timeout.
+    const timeout = 5_000;
+    if (t.kind === 'select') {
+      await this.control(t.ui).click({ timeout });
+      const opt = this.page.locator('mat-option').filter({ hasText: t.option }).first();
+      try { await opt.click({ timeout }); } catch (e) { await this.page.keyboard.press('Escape'); throw e; }
+      return;
+    }
     if (t.kind === 'checkbox') {
       const labels = await this.checkboxLabels();
       const i = labels.findIndex((l) => (typeof t.option === 'string' ? l === t.option : t.option.test(l)));
-      await this.page.locator('mat-checkbox:visible').nth(i).locator('input').check({ force: true });
+      if (i < 0) throw new Error(`checkbox ${t.option} not on screen`);
+      await this.page.locator('mat-checkbox:visible').nth(i).locator('input').check({ force: true, timeout });
       await this.page.waitForTimeout(500);
       return;
     }
     if (t.kind === 'radio') {
-      await this.control(t.ui).locator('mat-radio-button').filter({ hasText: t.option }).first().locator('input').check({ force: true });
+      await this.control(t.ui).locator('mat-radio-button').filter({ hasText: t.option }).first().locator('input').check({ force: true, timeout });
     } else {
-      await this.page.locator(`input[formcontrolname="${t.ui}"][value="${t.option}"]`).check({ force: true });
+      await this.page.locator(`input[formcontrolname="${t.ui}"][value="${t.option}"]`).check({ force: true, timeout });
     }
     await this.page.waitForTimeout(500);
   }
