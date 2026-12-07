@@ -111,7 +111,11 @@ test.describe('YAKAP 2.0 - Health Screening (FPE) fields', { tag: ['@yakap2', '@
           await fpe.step(step);
           const isFinal = (b: string) => /final|submit|fpe|health-screening/i.test(b) && !/draft/i.test(b);
           const before = blocked.filter(isFinal).length;
-          await page.getByRole('button', { name: 'Finalize', exact: true }).click();
+          const finalize = page.getByRole('button', { name: 'Finalize', exact: true });
+          const shown = await finalize.waitFor({ state: 'visible', timeout: 15_000 }).then(() => true, () => false);
+          check(shown, 'Finalize button is on "Vital Signs & Measurements"').toBe(true);
+          if (!shown) return;
+          await finalize.click({ timeout: 10_000 });
           await page.waitForTimeout(2500);
           const sent = blocked.filter(isFinal).slice(before);
           check(sent, 'no finalize request may be sent with empty required fields').toEqual([]);
